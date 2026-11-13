@@ -1,0 +1,35 @@
+province_code,province_en,mapped_sites,source_rows,unresolved_source_rows,official_roster_url,roster_acquisition_status,roster_scope,roster_source_date,national_completeness_verified,official_established_park_count,next_action
+01,Ha Noi,69,45,27,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+04,Cao Bang,1,7,5,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+08,Tuyen Quang,1,15,12,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+11,Dien Bien,0,1,1,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+12,Lai Chau,0,2,2,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+14,Son La,0,5,5,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+15,Lao Cai,0,27,27,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+19,Thai Nguyen,8,34,23,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+20,Lang Son,0,17,17,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+22,Quang Ninh,9,37,25,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+24,Bac Ninh,41,120,85,https://bacninh.gov.vn/documents/37632/19887414/DS%2BKCN%2BBN.pdf/b918a636-b2ac-0428-af28-4ca85da406f4?t=1769498594456,retrieval_failed,Indexed January 2026 active-park list; full contents not retrieved,,FALSE,,Retry official PDF retrieval and verify current versus legacy province scope before extraction
+25,Phu Tho,17,104,66,https://bqlkcn.phutho.gov.vn/Pages/Index.aspx,authority_discovered,Current authority portal; no full dated roster extracted,,FALSE,,Locate full merged-province roster covering former Phu Tho and Vinh Phuc and Hoa Binh
+31,Hai Phong,22,104,78,https://heza.gov.vn/kcn/,paginated_catalogue_discovered,Official web catalogue has multiple pages; merged-province and legal scope not yet verified,,FALSE,,Acquire every catalogue page and detail; check former Hai Duong coverage and separate planning from establishment
+33,Hung Yen,21,126,78,https://banqlkcn.hungyen.gov.vn/danh-sach-cac-khu-cong-nghiep-da-duoc-thanh-lap-c2611.html,northern_sector_list_ingested,Official table's 20 established parks for northern Hung Yen ingested as 10 operating and 10 established-not-operating; not full merged province,,FALSE,,Acquire former Thai Binh roster and reconcile all 20 rows to accepted geometry without treating non-operating sites as operating
+37,Ninh Binh,22,108,78,https://iza.ninhbinh.gov.vn/lien-ket-cong-sinh/tong-hop-du-an-trong-20-khu-cong-nghiep-dang-hoat-dong-tren-dia-ban-tinh-ninh-binh-292.html,active_park_inventory_discovered,23 January 2026 active-park project inventory; attachments and site-level phase coverage not extracted,2026-01-23,FALSE,,Retrieve embedded inventory and phase-specific official pages; acquire established parks not yet operating separately
+38,Thanh Hoa,5,42,38,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+40,Nghe An,3,41,34,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+42,Ha Tinh,1,23,23,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+44,Quang Tri,5,40,28,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+46,Hue,2,31,25,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+48,Da Nang,13,77,55,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+51,Quang Ngai,1,28,26,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+52,Gia Lai,6,45,39,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+56,Khanh Hoa,7,31,22,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+66,Dak Lak,6,32,26,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+68,Lam Dong,10,71,57,https://lamdong.gov.vn/sites/liza/van-ban/dat-dai/SitePages/Home.aspx,authority_documents_discovered,Current authority document index; no full merged-province roster extracted,,FALSE,,Locate dated legal roster covering former Lam Dong and Binh Thuan and Dak Nong; do not use proposed 2050 planning totals
+75,Dong Nai,32,199,119,https://dnieza.dongnai.gov.vn/Pages/kcn.aspx,extracted_legacy_partial,32-row legacy Dong Nai list; coverage vintage unspecified; excludes proof of merged-province completeness,,FALSE,,Acquire dated full merged-province roster including former Binh Phuoc and resolve missing polygons and phase identities
+79,Ho Chi Minh City,66,213,121,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+80,Tay Ninh,35,175,133,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+82,Dong Thap,12,47,33,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+86,Vinh Long,6,43,31,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+91,An Giang,3,21,11,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+92,Can Tho,5,64,57,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually
+96,Ca Mau,1,30,27,,not_acquired,,,FALSE,,Acquire dated full current-province legal roster and resolve sites individually

@@ -66,6 +66,34 @@ class LocationParser(HTMLParser):
             self.text.append(data)
 
 
+class ParkAddressParser(HTMLParser):
+    """Park's general-information address, excluding developer contact fields."""
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+        self.target = None
+        self.matches = 0
+        self.text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'div':
+            self.depth += 1
+            attributes = dict(attrs)
+            if attributes.get('id', '').endswith('_ucProductDetail_tendvdp'):
+                self.target = self.depth
+                self.matches += 1
+
+    def handle_endtag(self, tag):
+        if tag == 'div':
+            if self.depth == self.target:
+                self.target = None
+            self.depth -= 1
+
+    def handle_data(self, data):
+        if self.target is not None:
+            self.text.append(data)
+
+
 def write_csv(path, rows):
     temp = path.with_suffix('.tmp')
     with temp.open('w', newline='') as stream:
@@ -90,7 +118,13 @@ def main():
             raise ValueError('Unexpected detail response: ' + url)
         parser = LocationParser()
         parser.feed(html)
-        return {'source_id': row['id'], 'location_text': ' '.join(' '.join(parser.text).split())}
+        address = ParkAddressParser()
+        address.feed(html)
+        if address.matches != 1:
+            raise ValueError('Changed park-address schema: ' + url)
+        return {'source_id': row['id'], 'location_text': ' '.join(' '.join(parser.text).split()),
+                'park_address_text': ' '.join(' '.join(address.text).split()),
+                'source_url': url, 'raw_html_sha256': hashlib.sha256(html.encode()).hexdigest()}
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         locations = list(pool.map(detail, feed))
@@ -108,7 +142,11 @@ def main():
                   'source_url': 'https://kcn-kkt.com/kcn/' + row['slug'],
                   'retrieved_on': TODAY} for row in rows]
     (ROOT / ('investvietnam-' + TODAY + '.json')).write_text(response)
-    write_csv(ROOT / ('investvietnam-locations-' + TODAY + '.csv'), locations)
+    write_csv(ROOT / ('investvietnam-locations-' + TODAY + '.csv'),
+              [{k: r[k] for k in ('source_id', 'location_text')} for r in locations])
+    write_csv(ROOT / ('investvietnam-addresses-' + TODAY + '.csv'),
+              [{k: r[k] for k in ('source_id', 'park_address_text', 'source_url', 'raw_html_sha256')}
+               for r in locations])
     write_csv(ROOT / ('kcn-kkt-' + TODAY + '.csv'), discovery)
     manifest = []
     for path in sorted(ROOT.iterdir()):

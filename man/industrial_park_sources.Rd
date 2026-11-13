@@ -20,12 +20,20 @@ A data frame. Coordinates are WGS84 longitude/latitude; unlinked
 records retain missing coordinates rather than province-centroid points.
 }
 \description{
-Returns every row from the dated Invest Vietnam map feed and the KCN-KKT
-discovery list, including rows without an accepted location. These are
+Returns every row from the dated Invest Vietnam map feed, the KCN-KKT
+discovery list, and the Vietnam Environment Agency's 2023 registry,
+plus a legacy Dong Nai authority web list of unspecified coverage vintage,
+including rows without an accepted location. These are
 source records, not unique parks: multiple records can link to one map ID.
 The discovery list includes planned projects and does not verify legal
 establishment or operational status. See \code{source_url}, \code{match_method},
 \code{legal_status}, and \code{reported_coordinate_check} before interpreting a row.
+\code{park_address_text} separates the park's general-information address from
+transport narratives. \code{reported_planning_only} is an unverified source claim,
+not a legal determination. Reviewed identities retain their evidence URL,
+date, and note; \code{related_map_ids} are unaccepted candidates with no coordinates.
+Source retrieval dates, reconciliation dates, and geometry observation dates
+describe different events and must not be treated as interchangeable.
 }
 \examples{
 remaining <- industrial_park_sources(mapped = FALSE)

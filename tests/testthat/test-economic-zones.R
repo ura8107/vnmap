@@ -25,6 +25,7 @@ test_that("economic zones expose legal and spatial metadata", {
 })
 
 test_that("legal instruments and baseline claims remain conservative", {
+  skip_if_not_installed("sf")
   withr::local_options(list(vnmap.suppress_fallback_warning = TRUE))
   docs_path <- test_path("..", "..", "data-raw",
                          "economic-zone-legal-instruments.csv")

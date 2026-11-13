@@ -13,6 +13,9 @@ dir.create(output, recursive = TRUE, showWarnings = FALSE)
 write.csv(flat, file.path(output, 'mapped-sites.csv'), row.names = FALSE, na = '')
 write_industrial_parks(parks, file.path(output, 'industrial-parks.geojson'))
 counts <- table(parks$category)
+sources <- industrial_park_sources()
+coverage <- industrial_park_source_coverage()
+snapshot <- max(sources$reconciled_on)
 points$map_category <- ifelse(points$category %in% c('industrial_park','export_processing_zone'),
   'Industrial park / EPZ', ifelse(points$category == 'industrial_cluster', 'Industrial cluster', 'Hi-tech park'))
 p <- plot_vnmap(fill = '#f0f1ed', color = '#c4c9c3', linewidth = .18) +
@@ -21,7 +24,7 @@ p <- plot_vnmap(fill = '#f0f1ed', color = '#c4c9c3', linewidth = .18) +
   scale_color_manual(values = c('Industrial park / EPZ' = '#166b70',
     'Industrial cluster' = '#c8772b', 'Hi-tech park' = '#76528b'), name = NULL) +
   labs(title = 'Vietnam industrial sites',
-    subtitle = sprintf('%s mapped sites | Source reconciliation: 10 September 2026', nrow(parks)),
+    subtitle = sprintf('%s mapped sites | Catalogue reconciled: %s', nrow(parks), snapshot),
     caption = paste('Mapped subset; source lists include unresolved and planned records.',
       'Markers are representative locations, not legal boundaries or proof of operation.',
       'Sources: OpenStreetMap contributors (ODbL); Invest Vietnam; vnmap provincial boundaries.', sep = '\n')) +
@@ -33,3 +36,6 @@ p <- plot_vnmap(fill = '#f0f1ed', color = '#c4c9c3', linewidth = .18) +
     legend.position = 'bottom', legend.text = element_text(size = 10),
     plot.margin = margin(25,25,20,25))
 ggsave(file.path(output, 'industrial-parks-map.png'), p, width = 9, height = 12, dpi = 180)
+status <- system2('python3', 'tools/build-industrial-park-resolution-queue.py')
+stopifnot(status == 0L)
+source('tools/sync-industrial-park-docs.R')

@@ -232,10 +232,12 @@ source representations/components, 85 unnamed exclusions and two obvious
 non-port exclusions. These are community-mapped features, not an official
 register, and no completeness claim is made.
 
-## Complete industrial-park source records (September 2026)
+## Industrial-park source records and identity reconciliation
 
 The mapped OSM subset and a full source-row catalogue are separate outputs.
-`industrial_park_sources()` includes both linked and unresolved records;
+`industrial_park_sources()` includes Invest Vietnam, KCN-KKT discovery and
+Vietnam Environment Agency (2023) and a legacy Dong Nai authority web-list
+records, both linked and unresolved;
 `industrial_park_source_coverage()` counts rows by source, not unique legal parks.
 The discovery list includes planned projects. Its records are never added as
 established parks merely to make a national count balance.
@@ -274,5 +276,39 @@ never silently overwrite OSM geometry. Every unresolved row remains in
 `industrial-park-unresolved.csv`, with exact-name map candidates where present.
 
 `output/industrial-parks/` contains the map PNG, mapped-site CSV, GeoJSON and
-full source catalogue. See `INDUSTRIAL_PARK_SOURCE_AUDIT.md` for counts,
+full source catalogue. The map build also regenerates the output README and current Japanese audit
+from the bundled data, keeping their counts synchronized.
+See `INDUSTRIAL_PARK_SOURCE_AUDIT.md` for counts,
 limitations, Git provenance and the unfinished nationwide verification work.
+
+### October 2026 identity review
+
+The 2026-10-15 reconciliation preserves the original source snapshots and adds
+an official 32-row Dong Nai web list whose coverage vintage is unspecified.
+This is a legacy-province subset, not proof of complete current Dong Nai coverage.
+`extract_dong_nai_registry.py` extracts only factual names, IDs, province and
+reported establishment years from the explicitly downloaded official list.
+`extract_cached_industrial_park_addresses.py tmp/invest-details` separately
+extracts and cross-checks the park-general-information address from all 391
+cached September detail pages. These addresses are distinct from transport
+narratives and developer contact addresses. Inconsistent page sections remain
+flagged; reported coordinates never silently overwrite accepted OSM geometry.
+New acquisition now saves the address field too. Raw HTML hashes and extraction
+receipts are retained; raw pages with contact details stay in ignored `tmp/`.
+
+Individual decisions and unaccepted candidates are pinned in
+`source/industrial-park-evidence/reviewed-resolutions-2026-10-15.csv` with evidence
+URLs, review dates and reasons. A candidate-only decision supplies no coordinates.
+Province-field spelling/abbreviation handling includes Vietnamese city names.
+Bare park-name URL slugs never establish a province; only explicit province URL
+prefixes do. An original location is not overwritten by a name-only join to a
+different province's park. Dedicated address / province-prefix contradictions
+block automatic linking.
+
+The map build now requires Python 3 as well as the R dependencies. It runs
+`tools/build-industrial-park-resolution-queue.py`, verifies the evidence SHA-256
+manifest, and exports every unresolved row, unaccepted name/phase candidates,
+all 34 provinces' coverage tasks and changes against the fixed October 14
+baseline. The original 1,482 unresolved rows are tracked separately from new
+source rows and withdrawn links. Planning-only flags are unverified discovery
+claims. The nationwide legal-register verification remains unfinished.

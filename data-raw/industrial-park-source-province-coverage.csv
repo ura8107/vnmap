@@ -6,34 +6,34 @@
 "Invest Vietnam","12","Lai Chau",0,0,0
 "Invest Vietnam","14","Son La",1,0,1
 "Invest Vietnam","15","Lao Cai",7,0,7
-"Invest Vietnam","19","Thai Nguyen",7,5,2
+"Invest Vietnam","19","Thai Nguyen",8,5,3
 "Invest Vietnam","20","Lang Son",2,0,2
 "Invest Vietnam","22","Quang Ninh",6,4,2
-"Invest Vietnam","24","Bac Ninh",19,9,10
-"Invest Vietnam","25","Phu Tho",33,17,16
-"Invest Vietnam","31","Hai Phong",9,5,4
-"Invest Vietnam","33","Hung Yen",15,12,3
+"Invest Vietnam","24","Bac Ninh",24,12,12
+"Invest Vietnam","25","Phu Tho",36,17,19
+"Invest Vietnam","31","Hai Phong",12,5,7
+"Invest Vietnam","33","Hung Yen",17,12,5
 "Invest Vietnam","37","Ninh Binh",6,5,1
-"Invest Vietnam","38","Thanh Hoa",6,2,4
-"Invest Vietnam","40","Nghe An",10,3,7
-"Invest Vietnam","42","Ha Tinh",6,0,6
-"Invest Vietnam","44","Quang Tri",9,4,5
-"Invest Vietnam","46","Hue",2,1,1
-"Invest Vietnam","48","Da Nang",17,7,10
-"Invest Vietnam","51","Quang Ngai",8,1,7
-"Invest Vietnam","52","Gia Lai",13,3,10
-"Invest Vietnam","56","Khanh Hoa",7,4,3
-"Invest Vietnam","66","Dak Lak",6,1,5
-"Invest Vietnam","68","Lam Dong",10,4,6
-"Invest Vietnam","75","Dong Nai",26,13,13
-"Invest Vietnam","79","Ho Chi Minh City",33,16,17
+"Invest Vietnam","38","Thanh Hoa",7,2,5
+"Invest Vietnam","40","Nghe An",11,3,8
+"Invest Vietnam","42","Ha Tinh",7,0,7
+"Invest Vietnam","44","Quang Tri",10,4,6
+"Invest Vietnam","46","Hue",8,2,6
+"Invest Vietnam","48","Da Nang",23,8,15
+"Invest Vietnam","51","Quang Ngai",9,1,8
+"Invest Vietnam","52","Gia Lai",14,3,11
+"Invest Vietnam","56","Khanh Hoa",7,5,2
+"Invest Vietnam","66","Dak Lak",7,1,6
+"Invest Vietnam","68","Lam Dong",15,5,10
+"Invest Vietnam","75","Dong Nai",27,18,9
+"Invest Vietnam","79","Ho Chi Minh City",45,25,20
 "Invest Vietnam","80","Tay Ninh",16,8,8
-"Invest Vietnam","82","Dong Thap",8,5,3
-"Invest Vietnam","86","Vinh Long",11,5,6
-"Invest Vietnam","91","An Giang",7,4,3
-"Invest Vietnam","92","Can Tho",10,4,6
+"Invest Vietnam","82","Dong Thap",7,4,3
+"Invest Vietnam","86","Vinh Long",13,5,8
+"Invest Vietnam","91","An Giang",8,4,4
+"Invest Vietnam","92","Can Tho",11,3,8
 "Invest Vietnam","96","Ca Mau",11,1,10
-"Invest Vietnam","unknown","Unknown",55,0,55
+"Invest Vietnam","unknown","Unknown",1,0,1
 "KCN-KKT discovery (unverified)","01","Ha Noi",26,5,21
 "KCN-KKT discovery (unverified)","04","Cao Bang",4,1,3
 "KCN-KKT discovery (unverified)","08","Tuyen Quang",10,1,9
@@ -47,28 +47,28 @@
 "KCN-KKT discovery (unverified)","24","Bac Ninh",84,15,69
 "KCN-KKT discovery (unverified)","25","Phu Tho",56,11,45
 "KCN-KKT discovery (unverified)","31","Hai Phong",77,13,64
-"KCN-KKT discovery (unverified)","33","Hung Yen",79,14,65
+"KCN-KKT discovery (unverified)","33","Hung Yen",79,18,61
 "KCN-KKT discovery (unverified)","37","Ninh Binh",90,16,74
 "KCN-KKT discovery (unverified)","38","Thanh Hoa",29,1,28
 "KCN-KKT discovery (unverified)","40","Nghe An",27,2,25
 "KCN-KKT discovery (unverified)","42","Ha Tinh",13,0,13
 "KCN-KKT discovery (unverified)","44","Quang Tri",25,5,20
 "KCN-KKT discovery (unverified)","46","Hue",19,4,15
-"KCN-KKT discovery (unverified)","48","Da Nang",40,6,34
+"KCN-KKT discovery (unverified)","48","Da Nang",40,7,33
 "KCN-KKT discovery (unverified)","51","Quang Ngai",14,0,14
 "KCN-KKT discovery (unverified)","52","Gia Lai",25,2,23
 "KCN-KKT discovery (unverified)","56","Khanh Hoa",20,3,17
 "KCN-KKT discovery (unverified)","66","Dak Lak",20,2,18
 "KCN-KKT discovery (unverified)","68","Lam Dong",49,5,44
 "KCN-KKT discovery (unverified)","75","Dong Nai",101,26,75
-"KCN-KKT discovery (unverified)","79","Ho Chi Minh City",0,0,0
-"KCN-KKT discovery (unverified)","80","Tay Ninh",132,19,113
+"KCN-KKT discovery (unverified)","79","Ho Chi Minh City",113,31,82
+"KCN-KKT discovery (unverified)","80","Tay Ninh",132,20,112
 "KCN-KKT discovery (unverified)","82","Dong Thap",33,5,28
 "KCN-KKT discovery (unverified)","86","Vinh Long",24,2,22
 "KCN-KKT discovery (unverified)","91","An Giang",10,3,7
 "KCN-KKT discovery (unverified)","92","Can Tho",44,2,42
 "KCN-KKT discovery (unverified)","96","Ca Mau",14,1,13
-"KCN-KKT discovery (unverified)","unknown","Unknown",113,0,113
+"KCN-KKT discovery (unverified)","unknown","Unknown",0,0,0
 "Vietnam Environment Agency (2023)","01","Ha Noi",10,8,2
 "Vietnam Environment Agency (2023)","04","Cao Bang",0,0,0
 "Vietnam Environment Agency (2023)","08","Tuyen Quang",2,1,1
@@ -88,19 +88,89 @@
 "Vietnam Environment Agency (2023)","40","Nghe An",3,2,1
 "Vietnam Environment Agency (2023)","42","Ha Tinh",3,0,3
 "Vietnam Environment Agency (2023)","44","Quang Tri",5,3,2
-"Vietnam Environment Agency (2023)","46","Hue",2,0,2
-"Vietnam Environment Agency (2023)","48","Da Nang",14,6,8
+"Vietnam Environment Agency (2023)","46","Hue",4,0,4
+"Vietnam Environment Agency (2023)","48","Da Nang",14,7,7
 "Vietnam Environment Agency (2023)","51","Quang Ngai",5,1,4
 "Vietnam Environment Agency (2023)","52","Gia Lai",6,1,5
 "Vietnam Environment Agency (2023)","56","Khanh Hoa",4,1,3
 "Vietnam Environment Agency (2023)","66","Dak Lak",5,3,2
 "Vietnam Environment Agency (2023)","68","Lam Dong",7,4,3
 "Vietnam Environment Agency (2023)","75","Dong Nai",39,18,21
-"Vietnam Environment Agency (2023)","79","Ho Chi Minh City",39,22,17
+"Vietnam Environment Agency (2023)","79","Ho Chi Minh City",55,36,19
 "Vietnam Environment Agency (2023)","80","Tay Ninh",27,14,13
 "Vietnam Environment Agency (2023)","82","Dong Thap",7,5,2
 "Vietnam Environment Agency (2023)","86","Vinh Long",6,5,1
-"Vietnam Environment Agency (2023)","91","An Giang",3,2,1
+"Vietnam Environment Agency (2023)","91","An Giang",3,3,0
 "Vietnam Environment Agency (2023)","92","Can Tho",9,2,7
 "Vietnam Environment Agency (2023)","96","Ca Mau",5,1,4
-"Vietnam Environment Agency (2023)","unknown","Unknown",18,0,18
+"Vietnam Environment Agency (2023)","unknown","Unknown",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","01","Ha Noi",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","04","Cao Bang",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","08","Tuyen Quang",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","11","Dien Bien",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","12","Lai Chau",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","14","Son La",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","15","Lao Cai",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","19","Thai Nguyen",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","20","Lang Son",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","22","Quang Ninh",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","24","Bac Ninh",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","25","Phu Tho",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","31","Hai Phong",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","33","Hung Yen",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","37","Ninh Binh",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","38","Thanh Hoa",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","40","Nghe An",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","42","Ha Tinh",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","44","Quang Tri",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","46","Hue",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","48","Da Nang",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","51","Quang Ngai",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","52","Gia Lai",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","56","Khanh Hoa",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","66","Dak Lak",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","68","Lam Dong",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","75","Dong Nai",32,18,14
+"Dong Nai industrial-zone authority (legacy web list)","79","Ho Chi Minh City",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","80","Tay Ninh",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","82","Dong Thap",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","86","Vinh Long",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","91","An Giang",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","92","Can Tho",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","96","Ca Mau",0,0,0
+"Dong Nai industrial-zone authority (legacy web list)","unknown","Unknown",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","01","Ha Noi",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","04","Cao Bang",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","08","Tuyen Quang",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","11","Dien Bien",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","12","Lai Chau",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","14","Son La",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","15","Lao Cai",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","19","Thai Nguyen",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","20","Lang Son",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","22","Quang Ninh",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","24","Bac Ninh",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","25","Phu Tho",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","31","Hai Phong",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","33","Hung Yen",20,9,11
+"Hung Yen industrial-zone authority (northern sector)","37","Ninh Binh",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","38","Thanh Hoa",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","40","Nghe An",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","42","Ha Tinh",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","44","Quang Tri",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","46","Hue",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","48","Da Nang",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","51","Quang Ngai",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","52","Gia Lai",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","56","Khanh Hoa",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","66","Dak Lak",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","68","Lam Dong",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","75","Dong Nai",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","79","Ho Chi Minh City",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","80","Tay Ninh",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","82","Dong Thap",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","86","Vinh Long",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","91","An Giang",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","92","Can Tho",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","96","Ca Mau",0,0,0
+"Hung Yen industrial-zone authority (northern sector)","unknown","Unknown",0,0,0

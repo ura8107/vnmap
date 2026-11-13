@@ -1,0 +1,12 @@
+{
+  "retrieved_on": "2026-10-15",
+  "dong_nai_source_url": "https://dnieza.dongnai.gov.vn/Pages/kcn.aspx",
+  "dong_nai_html_sha256": "c82fa81ced46a08ff62e04058d721f314858a5d91c4b8969c8e3d45533f07d98",
+  "dong_nai_extracted_rows": 32,
+  "dong_nai_coverage_vintage": "unspecified; legacy province scope",
+  "cached_investvietnam_detail_pages": 391,
+  "cached_detail_snapshot": "2026-09-10",
+  "address_extracted_on": "2026-10-15",
+  "address_field_nonempty": 331,
+  "bac_ninh_pdf_retrieval": "failed: 60 second timeout; no rows ingested"
+}

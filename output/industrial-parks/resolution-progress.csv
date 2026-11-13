@@ -1,0 +1,16 @@
+metric,value
+baseline_source_rows,1954
+baseline_unresolved_rows,1482
+baseline_unknown_province_rows,186
+original_unresolved_now_linked,75
+original_unresolved_still_unresolved,1407
+prior_links_withdrawn,3
+map_links_changed,0
+new_source_rows,52
+new_source_rows_linked,27
+new_source_rows_unresolved,25
+current_source_rows,2006
+current_linked_rows,571
+current_unresolved_rows,1435
+current_unknown_province_rows,1
+source_reported_planning_only_rows,167

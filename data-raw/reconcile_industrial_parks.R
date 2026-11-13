@@ -20,12 +20,13 @@ park_key <- function(x) {
   x <- sub(" +(industrial park|industrial zone|export processing zone|industrial cluster)$", "", x)
   roman <- c("i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x")
   for (i in seq_along(roman)) x <- gsub(paste0("\\b", roman[i], "\\b"), as.character(i), x)
+  x <- gsub("\\b0+([0-9]+)\\b", "\\1", x)
   trimws(x)
 }
 category <- function(x) {
   x <- norm(x)
   ifelse(grepl("cum cong nghiep|\\bccn\\b", x), "industrial_cluster",
-    ifelse(grepl("khu cong nghe cao", x), "hi_tech_park",
+    ifelse(grepl("khu cong nghe cao|\\bkcnc\\b", x), "hi_tech_park",
     ifelse(grepl("khu che xuat|\\bkcx\\b", x), "export_processing_zone",
     ifelse(grepl("khu cong nghiep|\\bkcn\\b", x), "industrial_park", "unclassified"))))
 }
@@ -39,38 +40,68 @@ old <- read_chars("data-raw/provinces_63.csv")
 members <- strsplit(current$members, "+", fixed = TRUE)
 old_to_new <- setNames(rep(current$code, lengths(members)), unlist(members))
 province_from_text <- function(text) {
+  # Province fields are often Vietnamese-only (not "Ho Chi Minh City").
+  # Narrative text is handled separately by province_from_location().
+  text <- gsub("\\btp\\.? *hcm\\b", "ho chi minh", norm(text))
+  text <- gsub("\\btinh(?=[a-z])", "tinh ", text, perl = TRUE)
   text <- paste0(" ", norm(text), " ")
-  hits <- vapply(norm(old$name_en), function(n) grepl(paste0(" ", n, " "), text, fixed = TRUE), logical(1))
-  current_hits <- vapply(norm(current$name_en), function(n) grepl(paste0(" ", n, " "), text, fixed = TRUE), logical(1))
-  codes <- unique(c(unname(old_to_new[old$code[hits]]), current$code[current_hits]))
+  labels <- norm(c(old$name_en, old$name_vi, current$name_en, current$name_vi))
+  labels <- sub("^thanh pho ", "", labels)
+  label_codes <- c(unname(old_to_new[old$code]), unname(old_to_new[old$code]),
+                   current$code, current$code)
+  # Prefer an explicit label, avoiding accidental cross-word matches such as
+  # "huyen Hai Ha, tinh Quang Ninh" being read as the province Ha Tinh.
+  labelled <- vapply(labels, function(n) grepl(paste0("\\b(tinh|thanh pho|tp) +", n, "\\b"), text), logical(1))
+  if (any(labelled)) {
+    codes <- unique(label_codes[labelled])
+    return(if (length(codes) == 1L) codes else NA_character_)
+  }
+  hits <- vapply(labels, function(n) grepl(paste0(" ", n, " "), text, fixed = TRUE), logical(1))
+  codes <- unique(label_codes[hits])
   if (length(codes) == 1L) codes else NA_character_
 }
 province_from_location <- function(text) {
   # Transport corridors mention several provinces that are not the location.
   # Only an explicitly labelled province is used from narrative text.
   text <- norm(text)
-  labels <- c(norm(old$name_en), norm(current$name_en))
-  codes <- c(unname(old_to_new[old$code]), current$code)
+  if (grepl("\\b(cac|[0-9]+) tinh\\b", text)) return(NA_character_)
+  labels <- norm(c(old$name_en, old$name_vi, current$name_en, current$name_vi))
+  codes <- c(unname(old_to_new[old$code]), unname(old_to_new[old$code]),
+             current$code, current$code)
   hit <- vapply(labels, function(n) grepl(paste0("\\btinh ", n, "\\b"), text), logical(1))
   found <- unique(codes[hit])
   if (length(found) == 1L) found else NA_character_
 }
 feed <- fromJSON(fromJSON(file.path(root, "investvietnam-2026-09-10.json"))$d)
 location <- read_chars(file.path(root, "investvietnam-locations-2026-09-10.csv"))
+addresses <- read_chars(file.path(root, "investvietnam-addresses-2026-09-10.csv"))
 stopifnot(nrow(feed) == nrow(location), !anyDuplicated(feed$id), !anyDuplicated(location$source_id),
-          setequal(feed$id, location$source_id))
+          setequal(feed$id, location$source_id), !anyDuplicated(addresses$source_id),
+          setequal(feed$id, addresses$source_id))
+park_address <- addresses$park_address_text[match(feed$id, addresses$source_id)]
+address_province <- vapply(park_address, province_from_text, "")
+url_province <- vapply(feed$link, function(url) {
+  slug <- sub(".*/", "", url)
+  if (!grepl("---", slug, fixed = TRUE)) return(NA_character_)
+  province_from_text(strsplit(slug, "---", fixed = TRUE)[[1]][1])
+}, "")
+within_source_conflict <- !is.na(address_province) & !is.na(url_province) &
+  address_province != url_province
+official_province <- address_province
+official_province[is.na(official_province) | within_source_conflict] <-
+  url_province[is.na(official_province) | within_source_conflict]
+province_method <- ifelse(!is.na(address_province) & !within_source_conflict,
+  "official_general_information_address", "official_url_province_prefix")
+missing_province <- which(is.na(official_province))
+official_province[missing_province] <- vapply(
+  location$location_text[match(feed$id[missing_province], location$source_id)], province_from_location, "")
+province_method[missing_province] <- "official_labelled_location_narrative"
 official <- data.frame(
   source_record_id = paste0("investvietnam-", feed$id), name_vi = feed$title,
   category = category(feed$title),
-  province_code = vapply(location$location_text[match(feed$id, location$source_id)], province_from_location, ""),
+  province_code = official_province,
   source = "Invest Vietnam", source_url = paste0("https://investvietnam.gov.vn", feed$link),
   retrieved_on = "2026-09-10", stringsAsFactors = FALSE)
-# URL province prefixes offer location evidence when the location field is empty.
-for (i in which(is.na(official$province_code))) {
-  slug <- sub(".*/", "", feed$link[i])
-  prefix <- strsplit(slug, "---", fixed = TRUE)[[1]][1]
-  official$province_code[i] <- province_from_text(prefix)
-}
 official$location_text <- location$location_text[match(feed$id, location$source_id)]
 official$reported_longitude <- as.numeric(feed$lng)
 official$reported_latitude <- as.numeric(feed$lat)
@@ -80,20 +111,37 @@ official$key <- park_key(official$name_vi)
 # Several feed titles prefix a province before the actual designation.
 official$key <- park_key(sub("^.*?((KCN|Khu công nghiệp|CCN|Cụm công nghiệp) )", "\\1", official$name_vi))
 official$province_source_url <- ifelse(is.na(official$province_code), NA_character_, official$source_url)
-official$province_match_method <- ifelse(is.na(official$province_code), "unknown", "official_location_or_url_prefix")
+official$province_match_method <- ifelse(is.na(official$province_code), "unknown", province_method)
 # The environment agency's dedicated province column is stronger evidence than
 # transport narratives. Only a globally unique exact park name supplies a province.
 # Parenthetical phases may be ignored for province evidence, never for identity.
 vea <- read_chars(file.path(root, "vea-registry-2023.csv"))
 vea$key <- park_key(vea$name_vi)
 vea$province_code <- vapply(vea$province_vi, province_from_text, "")
+vea$province_method <- "environment_agency_province_column"
+for (i in which(is.na(vea$province_code))) {
+  vea$province_code[i] <- province_from_location(vea$address[i])
+  if (!is.na(vea$province_code[i])) vea$province_method[i] <- "environment_agency_labelled_address"
+}
 vea$province_key <- park_key(gsub("\\([^)]*\\)", "", vea$name_vi))
+province_conflicts <- list()
 for (i in seq_len(nrow(official))) {
   h <- which(vea$province_key == official$key[i])
   if (length(h) == 1L && !is.na(vea$province_code[h])) {
-    official$province_code[i] <- vea$province_code[h]
-    official$province_source_url[i] <- vea$source_url[h]
-    official$province_match_method[i] <- "environment_agency_unique_name_province_column"
+    if (is.na(official$province_code[i])) {
+      official$province_code[i] <- vea$province_code[h]
+      official$province_source_url[i] <- vea$source_url[h]
+      official$province_match_method[i] <- paste0("environment_agency_unique_name_",
+        sub("^environment_agency_", "", vea$province_method[h]))
+    } else if (official$province_code[i] != vea$province_code[h]) {
+      # Same names in different provinces are different candidate entities.
+      # Never overwrite an explicit original location with a name-only join.
+      province_conflicts[[length(province_conflicts) + 1L]] <- data.frame(
+        source_record_id = official$source_record_id[i], name_vi = official$name_vi[i],
+        source_province_code = official$province_code[i],
+        conflicting_province_code = vea$province_code[h],
+        source_url = official$source_url[i], conflicting_source_url = vea$source_url[h])
+    }
   }
 }
 discovery <- read_chars(file.path(root, "kcn-kkt-2026-09-10.csv"))
@@ -173,6 +221,15 @@ for (i in which(is.na(official$map_id) & !is.na(official$province_code))) {
 }
 if (length(added)) parks <- rbind(parks, do.call(rbind, added))
 map_keys <- aliases(parks)
+# Earlier rows can refer to a locality supplied later in the supplement loop.
+# Retry only unique exact matches with a known province; keep ambiguous rows.
+for (i in which(is.na(official$map_id) & !is.na(official$province_code))) {
+  h <- lookup(official$key[i], official$province_code[i], official$category[i])
+  if (length(h) == 1L) {
+    official$map_id[i] <- parks$id[h]
+    official$match_method[i] <- "exact_alias_and_source_province_after_supplements"
+  }
+}
 
 discovery_rows <- data.frame(
   source_record_id = paste0("kcn-kkt-", discovery$slug), name_vi = discovery$ten,
@@ -203,7 +260,7 @@ vea_rows$location_text <- vea$address
 vea_rows$reported_longitude <- vea_rows$reported_latitude <- NA_real_
 vea_rows$key <- vea$key
 vea_rows$province_source_url <- vea$source_url
-vea_rows$province_match_method <- "environment_agency_province_column"
+vea_rows$province_match_method <- vea$province_method
 vea_rows$map_id <- NA_character_
 vea_rows$match_method <- "unresolved"
 for (i in seq_len(nrow(vea_rows))) {
@@ -213,7 +270,115 @@ for (i in seq_len(nrow(vea_rows))) {
     vea_rows$match_method[i] <- "environment_agency_exact_alias_and_province"
   }
 }
-sources <- rbind(official, discovery_rows[names(official)], vea_rows)
+registry <- read_chars(file.path(root, "dong-nai-registry-2026-10-15.csv"))
+registry_rows <- official[rep(1L, nrow(registry)), ]
+registry_rows$source_record_id <- paste0("dong-nai-", registry$source_id)
+registry_rows$name_vi <- registry$name_vi
+registry_rows$category <- "industrial_park"
+registry_rows$province_code <- "75"
+registry_rows$source <- "Dong Nai industrial-zone authority (legacy web list)"
+registry_rows$source_url <- registry$source_url
+registry_rows$retrieved_on <- registry$retrieved_on
+registry_rows$location_text <- NA_character_
+registry_rows$reported_longitude <- registry_rows$reported_latitude <- NA_real_
+registry_rows$key <- park_key(registry$name_vi)
+registry_rows$province_source_url <- registry$list_source_url
+registry_rows$province_match_method <- "official_legacy_province_list"
+registry_rows$map_id <- NA_character_
+registry_rows$match_method <- "unresolved"
+for (i in seq_len(nrow(registry_rows))) {
+  h <- lookup(registry_rows$key[i], "75", "industrial_park")
+  if (length(h) == 1L) {
+    registry_rows$map_id[i] <- parks$id[h]
+    registry_rows$match_method[i] <- "official_list_exact_alias_and_province"
+  }
+}
+hung_yen <- read_chars(file.path(root, "hung-yen-northern-established-2026-11-13.csv"))
+stopifnot(nrow(hung_yen) == 20L, !anyDuplicated(hung_yen$source_id),
+          sum(hung_yen$operating_status == "operating") == 10L,
+          sum(hung_yen$operating_status == "established_not_operating") == 10L,
+          all(hung_yen$source_scope == "northern_hung_yen_only"))
+hung_yen_rows <- official[rep(1L, nrow(hung_yen)), ]
+hung_yen_rows$source_record_id <- paste0("hung-yen-north-", hung_yen$source_id)
+hung_yen_rows$name_vi <- hung_yen$name_vi
+hung_yen_rows$category <- "industrial_park"
+hung_yen_rows$province_code <- "33"
+hung_yen_rows$source <- "Hung Yen industrial-zone authority (northern sector)"
+hung_yen_rows$source_url <- hung_yen$source_url
+hung_yen_rows$retrieved_on <- hung_yen$retrieved_on
+hung_yen_rows$location_text <- NA_character_
+hung_yen_rows$reported_longitude <- hung_yen_rows$reported_latitude <- NA_real_
+hung_yen_rows$key <- park_key(hung_yen$name_vi)
+hung_yen_rows$province_source_url <- hung_yen$source_url
+hung_yen_rows$province_match_method <- "official_current_province_northern_sector_list"
+hung_yen_rows$map_id <- NA_character_
+hung_yen_rows$match_method <- "unresolved"
+for (i in seq_len(nrow(hung_yen_rows))) {
+  h <- lookup(hung_yen_rows$key[i], "33", "industrial_park")
+  if (length(h) == 1L) {
+    hung_yen_rows$map_id[i] <- parks$id[h]
+    hung_yen_rows$match_method[i] <- "official_sector_list_exact_alias_and_province"
+  } else if (length(h)) hung_yen_rows$match_method[i] <- "review_ambiguous"
+}
+sources <- rbind(official, discovery_rows[names(official)], vea_rows, registry_rows, hung_yen_rows)
+sources$province_evidence_conflict <- sources$source_record_id %in%
+  vapply(province_conflicts, function(x) x$source_record_id, character(1))
+sources$within_source_location_conflict <- sources$source_record_id %in%
+  official$source_record_id[within_source_conflict]
+sources$park_address_text <- NA_character_
+sources$park_address_text[match(official$source_record_id, sources$source_record_id)] <- park_address
+sources$map_id[sources$within_source_location_conflict] <- NA_character_
+sources$match_method[sources$within_source_location_conflict] <- "within_source_location_conflict_needs_review"
+sources$reported_planning_only <- NA
+discovery_idx <- match(discovery_rows$source_record_id, sources$source_record_id)
+sources$reported_planning_only[discovery_idx] <- tolower(discovery$isPlanningOnly) == "true"
+sources$source_scope <- "dated_source_list_not_national_legal_census"
+sources$source_scope[sources$source == registry_rows$source[1]] <-
+  "legacy_dong_nai_web_list_vintage_unspecified"
+sources$source_scope[sources$source == hung_yen_rows$source[1]] <-
+  "current_province_northern_sector_only_not_full_merged_province"
+sources$source_reported_operating_status <- NA_character_
+sources$source_reported_operating_status[
+  match(hung_yen_rows$source_record_id, sources$source_record_id)] <- hung_yen$operating_status
+sources$identity_evidence_url <- sources$identity_reviewed_on <- sources$identity_review_note <- NA_character_
+sources$related_map_ids <- NA_character_
+reviews <- read_chars(file.path(root, "reviewed-resolutions-2026-10-15.csv"))
+stopifnot(!anyDuplicated(reviews$source_record_id),
+          all(reviews$source_record_id %in% sources$source_record_id),
+          all(reviews$action %in% c("link", "candidate_only", "province_only")))
+for (i in seq_len(nrow(reviews))) {
+  j <- match(reviews$source_record_id[i], sources$source_record_id)
+  r <- reviews[i, ]
+  stopifnot(nzchar(r$evidence_url), nzchar(r$note))
+  sources$identity_evidence_url[j] <- r$evidence_url
+  sources$identity_reviewed_on[j] <- r$reviewed_on
+  sources$identity_review_note[j] <- r$note
+  if (r$action == "province_only") {
+    stopifnot(is.na(sources$map_id[j]), is.na(r$map_id), r$province_code %in% current$code)
+    sources$province_code[j] <- r$province_code
+    sources$province_source_url[j] <- r$evidence_url
+    sources$province_match_method[j] <- "reviewed_official_table_province_context"
+    next
+  }
+  ids <- strsplit(r$map_id, "|", fixed = TRUE)[[1]]
+  stopifnot(all(ids %in% parks$id))
+  if (r$action == "candidate_only") {
+    stopifnot(is.na(sources$map_id[j]))
+    sources$related_map_ids[j] <- r$map_id
+    next
+  }
+  stopifnot(length(ids) == 1L, parks$province_code[match(ids, parks$id)] == r$province_code)
+  if (!is.na(r$category)) sources$category[j] <- r$category
+  stopifnot(sources$category[j] == parks$category[match(ids, parks$id)])
+  sources$map_id[j] <- ids
+  if (is.na(sources$province_code[j]) || sources$province_code[j] != r$province_code) {
+    sources$province_source_url[j] <- r$evidence_url
+    sources$province_match_method[j] <- "reviewed_official_location"
+  }
+  sources$province_code[j] <- r$province_code
+  sources$match_method[j] <- "reviewed_identity_and_location_not_legal_verification"
+}
+sources$reconciled_on <- "2026-11-13"
 sources$coordinate_available <- !is.na(sources$map_id)
 sources$legal_status <- "not_verified"
 sources$review_status <- ifelse(sources$coordinate_available, "linked_to_mapped_site", "needs_identity_or_location_review")
@@ -226,6 +391,11 @@ for (i in which(!sources$coordinate_available)) {
     sources$candidate_match_method[i] <- "exact_name_needs_province_or_identity_review"
   }
 }
+write.csv(if (length(province_conflicts)) do.call(rbind, province_conflicts) else
+  data.frame(source_record_id = character(), name_vi = character(),
+    source_province_code = character(), conflicting_province_code = character(),
+    source_url = character(), conflicting_source_url = character()),
+  "data-raw/industrial-park-province-conflicts.csv", row.names = FALSE, na = "")
 sources$longitude <- sources$latitude <- NA_real_
 centers <- st_coordinates(st_transform(suppressWarnings(st_point_on_surface(st_transform(parks, 3405))), 4326))
 idx <- match(sources$map_id, parks$id)
@@ -239,7 +409,8 @@ for (i in has_reported) {
   h <- st_intersects(point, boundaries)[[1]]
   sources$reported_coordinate_check[i] <- if (sources$province_code[i] %in% boundaries$code[h]) "province_consistent_unverified" else "province_conflict_not_used"
 }
-stopifnot(nrow(sources) == nrow(feed) + nrow(discovery) + nrow(vea), !anyDuplicated(sources$source_record_id),
+stopifnot(nrow(sources) == nrow(feed) + nrow(discovery) + nrow(vea) + nrow(registry) + nrow(hung_yen),
+          !anyDuplicated(sources$source_record_id),
           !anyDuplicated(parks$id), all(st_is_valid(parks)),
           all(is.na(sources$longitude[!sources$coordinate_available])))
 saveRDS(parks, "inst/extdata/industrial_parks.rds", compress = "xz")
