@@ -275,13 +275,16 @@ write_industrial_parks(parks, "parks.geojson")
 [`industrial_parks()`](https://ura8107.github.io/vnmap/reference/industrial_parks.md)
 returns the mapped subset.
 [`industrial_park_sources()`](https://ura8107.github.io/vnmap/reference/industrial_park_sources.md)
-also retains every record without an accepted location: the 10 September
-2026 snapshots contain 391 Invest Vietnam records and 1,260 discovery
-records from KCN-KKT. Source rows are not unique parks, and planned
-projects and clusters must not be counted as established KCN. Matching
-retains each source URL and method; unresolved rows have missing
-coordinates. The map’s `unknown` status does not infer operation merely
-from an OSM industrial-land tag.
+also retains every record without an accepted location. The catalogue
+combines Invest Vietnam, KCN-KKT discovery, Vietnam Environment Agency
+(2023), and a legacy Dong Nai authority web list. See the [snapshot
+coverage and resolution
+progress](https://ura8107.github.io/vnmap/output/industrial-parks/README.md)
+for current counts and dates. Source rows are not unique parks, and
+planned projects and clusters must not be counted as established KCN.
+Matching retains each source URL and method; unresolved rows have
+missing coordinates. The map’s `unknown` status does not infer operation
+merely from an OSM industrial-land tag.
 
 ``` r
 
