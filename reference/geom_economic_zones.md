@@ -101,8 +101,8 @@ A list of `ggplot2` layers.
 ## Examples
 
 ``` r
-plot_vnmap() + geom_economic_zones(type = "national_high_tech_park")
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap() + geom_economic_zones(type = "national_high_tech_park")
+}
 #> Warning: Economic-zone fallback points identify the associated province only; they are not zone or site locations. Inspect `geometry_available` and `location_accuracy`.
-#> Coordinate system already present.
-#> ℹ Adding new coordinate system, which will replace the existing one.
 ```

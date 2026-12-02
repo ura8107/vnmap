@@ -78,58 +78,11 @@ An `sf` object in `crs`.
 ## Examples
 
 ``` r
-economic_zones(type = "national_high_tech_park")
+if (requireNamespace("sf", quietly = TRUE)) {
+  economic_zones(type = "national_high_tech_park")
+  economic_zones(province = "Ho Chi Minh City", as_of = "2010-01-01")
+}
 #> Warning: Economic-zone fallback points identify the associated province only; they are not zone or site locations. Inspect `geometry_available` and `location_accuracy`.
-#> Simple feature collection with 3 features and 26 fields
-#> Geometry type: POINT
-#> Dimension:     XY
-#> Bounding box:  xmin: 580351.3 ymin: 1187475 xmax: 825064.7 ymax: 2319719
-#> Projected CRS: VN-2000 / UTM zone 48N
-#>                id                                 name_vi
-#> 8     htp_da_nang               Khu công nghệ cao Đà Nẵng
-#> 7 htp_ho_chi_minh Khu công nghệ cao Thành phố Hồ Chí Minh
-#> 6     htp_hoa_lac               Khu công nghệ cao Hòa Lạc
-#>                           name_en                  aliases
-#> 8          Da Nang High-Tech Park     Da Nang Hi-Tech Park
-#> 7 Ho Chi Minh City High-Tech Park Saigon Hi-Tech Park|SHTP
-#> 6          Hoa Lac High-Tech Park     Hoa Lac Hi-Tech Park
-#>                 zone_type                  legal_status
-#> 8 national_high_tech_park                   established
-#> 7 national_high_tech_park candidate_or_count_reconciled
-#> 6 national_high_tech_park                   established
-#>                                   evidence_state operational_status
-#> 8    row_level_establishment_instrument_verified            unknown
-#> 7 aggregate_count_or_non_establishment_reference            unknown
-#> 6    row_level_establishment_instrument_verified            unknown
-#>     legal_province province_code      province_en former_province_code
-#> 8          Da Nang            48          Da Nang                   48
-#> 7 Ho Chi Minh City            79 Ho Chi Minh City                   79
-#> 6           Ha Noi            01           Ha Noi                   01
-#>   representative_point_province  legal_document established_approval_date
-#> 8                            48     1979/QD-TTg                2010-10-28
-#> 7                            79 145/2002/QD-TTg                2002-10-24
-#> 6                            01      198/QD-TTg                1998-10-12
-#>   established_effective_date evidence_date         legal_evidence
-#> 8                 2010-10-28    2010-10-28 establishment_decision
-#> 7                       <NA>    2002-10-24 establishment_decision
-#> 6                       <NA>    1998-10-12 establishment_decision
-#>                                                                                                                            source_url
-#> 8                                                                    https://vanban.chinhphu.vn/default.aspx?docid=97516&pageid=27160
-#> 7 https://vanban.chinhphu.vn/giai-doan-1986-2003-muoi-tam-nam-su-nghiep-doi-moi/iv-chinh-phu-nhiem-ky-quoc-hoi-khoa-xi-2002-2007-2960
-#> 6                                                                     https://vanban.chinhphu.vn/default.aspx?docid=5711&pageid=27160
-#>   source_date verified_on geometry_type location_accuracy geometry_available
-#> 8  2010-10-28  2026-08-12         point     province_only              FALSE
-#> 7  2002-10-24  2026-08-12         point     province_only              FALSE
-#> 6  1998-10-12  2026-08-12         point     province_only              FALSE
-#>                                       geometry_method          geometry_source
-#> 8 deterministic_point_on_surface_of_pre_2025_province bundled provinces_63.rds
-#> 7 deterministic_point_on_surface_of_pre_2025_province bundled provinces_63.rds
-#> 6 deterministic_point_on_surface_of_pre_2025_province bundled provinces_63.rds
-#>                   geometry
-#> 8 POINT (825064.7 1778928)
-#> 7 POINT (680303.9 1187475)
-#> 6 POINT (580351.3 2319719)
-economic_zones(province = "Ho Chi Minh City", as_of = "2010-01-01")
 #> Warning: Economic-zone fallback points identify the associated province only; they are not zone or site locations. Inspect `geometry_available` and `location_accuracy`.
 #> Simple feature collection with 4 features and 26 fields
 #> Geometry type: POINT

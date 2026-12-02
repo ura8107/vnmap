@@ -86,7 +86,9 @@ for mapping.
 ## Examples
 
 ``` r
-parks <- industrial_parks(province = "Dong Nai")
-points <- industrial_parks(geometry = "point", crs = 4326)
-clusters <- industrial_parks(category = "industrial_cluster")
+if (requireNamespace("sf", quietly = TRUE)) {
+  parks <- industrial_parks(province = "Dong Nai")
+  points <- industrial_parks(geometry = "point", crs = 4326)
+  clusters <- industrial_parks(category = "industrial_cluster")
+}
 ```

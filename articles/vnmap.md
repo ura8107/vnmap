@@ -126,8 +126,6 @@ table(infrastructure(crs = 4326)$infrastructure_type)
 
 plot_vnmap() +
   geom_infrastructure(type = c("aerodrome", "port"))
-#> Coordinate system already present.
-#> ℹ Adding new coordinate system, which will replace the existing one.
 ```
 
 ![](vnmap_files/figure-html/infrastructure-1.png)
@@ -256,8 +254,6 @@ head(industrial_parks(province = "Dong Nai", geometry = "point"))
 
 plot_vnmap(include = "Dong Nai", color = "white", fill = "grey95") +
   geom_industrial_parks(province = "Dong Nai")
-#> Coordinate system already present.
-#> ℹ Adding new coordinate system, which will replace the existing one.
 ```
 
 ![](vnmap_files/figure-html/industrial-parks-1.png)
@@ -337,12 +333,21 @@ represent different legal entities.
 
 ## Working without sf
 
-The name, code, and region lookups, and the bundled statistics, do not
-require the `sf` package. Only the geometry functions
+The name, code, and region lookups, the non-spatial industrial-park
+source tables
+([`industrial_park_sources()`](https://ura8107.github.io/vnmap/reference/industrial_park_sources.md),
+[`industrial_park_source_coverage()`](https://ura8107.github.io/vnmap/reference/industrial_park_sources.md)),
+the administrative crosswalk helpers, and the bundled statistics do not
+require the `sf` package. Only the spatial functions
 ([`vn_map()`](https://ura8107.github.io/vnmap/reference/vn_map.md),
 [`plot_vnmap()`](https://ura8107.github.io/vnmap/reference/plot_vnmap.md),
-[`vnmap_crs()`](https://ura8107.github.io/vnmap/reference/vnmap_crs.md))
-do. This chunk always runs.
+[`vnmap_crs()`](https://ura8107.github.io/vnmap/reference/vnmap_crs.md),
+[`industrial_parks()`](https://ura8107.github.io/vnmap/reference/industrial_parks.md),
+[`industrial_parks_template()`](https://ura8107.github.io/vnmap/reference/industrial_parks_template.md),
+[`write_industrial_parks()`](https://ura8107.github.io/vnmap/reference/write_industrial_parks.md),
+[`economic_zones()`](https://ura8107.github.io/vnmap/reference/economic_zones.md),
+[`infrastructure()`](https://ura8107.github.io/vnmap/reference/infrastructure.md),
+and the `geom_*()` layers) do. This chunk always runs.
 
 ``` r
 

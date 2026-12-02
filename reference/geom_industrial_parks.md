@@ -94,7 +94,7 @@ A list of `ggplot2` layers.
 ## Examples
 
 ``` r
-plot_vnmap() + geom_industrial_parks(point_colour = "#b2182b")
-#> Coordinate system already present.
-#> ℹ Adding new coordinate system, which will replace the existing one.
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap() + geom_industrial_parks(point_colour = "#b2182b")
+}
 ```

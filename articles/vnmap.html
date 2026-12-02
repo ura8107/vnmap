@@ -159,9 +159,7 @@ mapped feature as operational.</p>
 <span><span class="co">#&gt;               80             3739</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/plot_vnmap.html">plot_vnmap</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/geom_infrastructure.html">geom_infrastructure</a></span><span class="op">(</span>type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aerodrome"</span>, <span class="st">"port"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Coordinate system already present.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Adding new coordinate system, which will replace the existing one.</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/geom_infrastructure.html">geom_infrastructure</a></span><span class="op">(</span>type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aerodrome"</span>, <span class="st">"port"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="vnmap_files/figure-html/infrastructure-1.png" class="r-plt" alt="" width="576"></p>
 <p><code>aerodrome</code> does not establish commercial service and
 <code>port</code> does not establish seaport status. Inspect
@@ -282,9 +280,7 @@ points.</p>
 <span><span class="co">#&gt; 276           2026-08-31 POINT (721647.4 1211356)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/plot_vnmap.html">plot_vnmap</a></span><span class="op">(</span>include <span class="op">=</span> <span class="st">"Dong Nai"</span>, color <span class="op">=</span> <span class="st">"white"</span>, fill <span class="op">=</span> <span class="st">"grey95"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/geom_industrial_parks.html">geom_industrial_parks</a></span><span class="op">(</span>province <span class="op">=</span> <span class="st">"Dong Nai"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Coordinate system already present.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Adding new coordinate system, which will replace the existing one.</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/geom_industrial_parks.html">geom_industrial_parks</a></span><span class="op">(</span>province <span class="op">=</span> <span class="st">"Dong Nai"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="vnmap_files/figure-html/industrial-parks-1.png" class="r-plt" alt="" width="576"></p>
 <p><code>category</code> keeps designations apart that Vietnamese law
 does not treat as interchangeable. The default covers the national
@@ -353,10 +349,17 @@ two layers represent different legal entities.</p>
 <div class="section level2">
 <h2 id="working-without-sf">Working without sf<a class="anchor" aria-label="anchor" href="#working-without-sf"></a>
 </h2>
-<p>The name, code, and region lookups, and the bundled statistics, do
-not require the <code>sf</code> package. Only the geometry functions
+<p>The name, code, and region lookups, the non-spatial industrial-park
+source tables (<code><a href="../reference/industrial_park_sources.html">industrial_park_sources()</a></code>,
+<code><a href="../reference/industrial_park_sources.html">industrial_park_source_coverage()</a></code>), the administrative
+crosswalk helpers, and the bundled statistics do not require the
+<code>sf</code> package. Only the spatial functions
 (<code><a href="../reference/vn_map.html">vn_map()</a></code>, <code><a href="../reference/plot_vnmap.html">plot_vnmap()</a></code>,
-<code><a href="../reference/vnmap_crs.html">vnmap_crs()</a></code>) do. This chunk always runs.</p>
+<code><a href="../reference/vnmap_crs.html">vnmap_crs()</a></code>, <code><a href="../reference/industrial_parks.html">industrial_parks()</a></code>,
+<code><a href="../reference/industrial_parks_template.html">industrial_parks_template()</a></code>,
+<code><a href="../reference/write_industrial_parks.html">write_industrial_parks()</a></code>, <code><a href="../reference/economic_zones.html">economic_zones()</a></code>,
+<code><a href="../reference/infrastructure.html">infrastructure()</a></code>, and the <code>geom_*()</code> layers) do.
+This chunk always runs.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ura8107/vnmap" class="external-link">vnmap</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/province_code.html">province_code</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Da Nang"</span>, <span class="st">"Danang"</span>, <span class="st">"HCMC"</span><span class="op">)</span><span class="op">)</span></span>

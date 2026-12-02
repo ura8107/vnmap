@@ -104,25 +104,20 @@ work without it.
 ## Examples
 
 ``` r
-map <- vn_map()
-nrow(map)
-#> [1] 34
-names(map)
-#>  [1] "code"              "iso"               "name_vi"          
-#>  [4] "name_en"           "type"              "geometry"         
-#>  [7] "geography_vintage" "source_url"        "snapshot_date"    
-#> [10] "observed_on"       "geometry_accuracy"
+if (requireNamespace("sf", quietly = TRUE)) {
+  map <- vn_map()
+  nrow(map)
+  names(map)
 
-north <- vn_map(include = c("Ha Noi", "Bac Ninh"))
-nrow(north)
-#> [1] 2
+  north <- vn_map(include = c("Ha Noi", "Bac Ninh"))
+  nrow(north)
 
-delta <- vn_map(region = "MRD")
-nrow(delta)
-#> [1] 6
+  delta <- vn_map(region = "MRD")
+  nrow(delta)
 
-historical <- vn_map("provinces_63", crs = 4326)
-sf::st_crs(historical)$input
+  historical <- vn_map("provinces_63", crs = 4326)
+  sf::st_crs(historical)$input
+}
 #> [1] "EPSG:4326"
 
 if (FALSE) { # \dontrun{

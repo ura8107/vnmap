@@ -101,9 +101,11 @@ head(province_stats_2024)
 #> 4             TRUE           11
 #> 5             TRUE           12
 #> 6             TRUE           14
-plot_vnmap(
-  data = province_stats_2024,
-  values = "grdp_per_capita_million_vnd",
-  id = "code"
-)
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap(
+    data = province_stats_2024,
+    values = "grdp_per_capita_million_vnd",
+    id = "code"
+  )
+}
 ```

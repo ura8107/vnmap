@@ -97,3 +97,11 @@ geom_infrastructure(
 ## Value
 
 A list of ggplot2 layers.
+
+## Examples
+
+``` r
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap() + geom_infrastructure(type = c("aerodrome", "port"))
+}
+```

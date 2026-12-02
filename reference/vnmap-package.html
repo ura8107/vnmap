@@ -59,11 +59,25 @@ administrative-code lookup tools for Viet Nam. It supports both the current
 <li><p><code><a href="province_info.html">province_info()</a></code> returns the administrative lookup table.</p></li>
 <li><p><code><a href="province_region.html">province_region()</a></code> returns the socio-economic region of each unit.</p></li>
 <li><p><code><a href="vnmap_crs.html">vnmap_crs()</a></code> returns the package's default projected CRS.</p></li>
+<li><p><code><a href="industrial_parks.html">industrial_parks()</a></code>, <code><a href="industrial_park_sources.html">industrial_park_sources()</a></code>, and
+<code><a href="industrial_park_sources.html">industrial_park_source_coverage()</a></code> inspect mapped parks and complete
+source-reconciliation records.</p></li>
+<li><p><code><a href="economic_zones.html">economic_zones()</a></code> and <code><a href="geom_economic_zones.html">geom_economic_zones()</a></code> query and layer
+economic and policy zones.</p></li>
+<li><p><code><a href="infrastructure.html">infrastructure()</a></code> and <code><a href="geom_infrastructure.html">geom_infrastructure()</a></code> query and layer
+transport and logistics infrastructure.</p></li>
+<li><p><code><a href="download_administrative_crosswalk.html">download_administrative_crosswalk()</a></code> and <code><a href="administrative_crosswalk.html">administrative_crosswalk()</a></code>
+fetch and query the 2025 NSO administrative crosswalk.</p></li>
 <li><p><a href="province_stats_2024.html">province_stats_2024</a> contains population and GRDP-per-capita data.</p></li>
 </ul><p>The lookup helpers (<code><a href="province_code.html">province_code()</a></code>, <code><a href="province_info.html">province_info()</a></code>,
-<code><a href="province_region.html">province_region()</a></code>) and the bundled statistics work without the <span class="pkg">sf</span>
-package. Only the geometry functions (<code><a href="vn_map.html">vn_map()</a></code>, <code><a href="plot_vnmap.html">plot_vnmap()</a></code>,
-<code><a href="vnmap_crs.html">vnmap_crs()</a></code>) require <span class="pkg">sf</span> to be installed.</p>
+<code><a href="province_region.html">province_region()</a></code>), the non-spatial industrial-park source tables
+(<code><a href="industrial_park_sources.html">industrial_park_sources()</a></code>, <code><a href="industrial_park_sources.html">industrial_park_source_coverage()</a></code>), the
+administrative crosswalk helpers, and the bundled statistics work without
+the <span class="pkg">sf</span> package. Only the spatial functions (<code><a href="vn_map.html">vn_map()</a></code>,
+<code><a href="plot_vnmap.html">plot_vnmap()</a></code>, <code><a href="vnmap_crs.html">vnmap_crs()</a></code>, <code><a href="industrial_parks.html">industrial_parks()</a></code>,
+<code><a href="industrial_parks_template.html">industrial_parks_template()</a></code>, <code><a href="write_industrial_parks.html">write_industrial_parks()</a></code>,
+<code><a href="economic_zones.html">economic_zones()</a></code>, <code><a href="infrastructure.html">infrastructure()</a></code>, and the <code>geom_*()</code> layers) require
+<span class="pkg">sf</span> to be installed.</p>
     </div>
     <div class="section level2">
     <h2 id="choosing-a-geography">Choosing a geography<a class="anchor" aria-label="anchor" href="#choosing-a-geography"></a></h2>

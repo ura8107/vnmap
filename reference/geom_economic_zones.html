@@ -138,10 +138,10 @@ points use a cross (<code>shape = 4</code>) to distinguish them from site locati
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="plot_vnmap.html">plot_vnmap</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_economic_zones</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"national_high_tech_park"</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"sf"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="plot_vnmap.html">plot_vnmap</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_economic_zones</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"national_high_tech_park"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Economic-zone fallback points identify the associated province only; they are not zone or site locations. Inspect `geometry_available` and `location_accuracy`.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Coordinate system already present.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Adding new coordinate system, which will replace the existing one.</span>
 <span class="r-plt img"><img src="geom_economic_zones-1.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>

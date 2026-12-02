@@ -198,13 +198,21 @@ vn_map("communes_63", province = "Ha Noi")
 The name, code, and region lookups
 ([`province_code()`](https://ura8107.github.io/vnmap/reference/province_code.md),
 [`province_info()`](https://ura8107.github.io/vnmap/reference/province_info.md),
-[`province_region()`](https://ura8107.github.io/vnmap/reference/province_region.md))
-and the bundled statistics work without the `sf` package. Only the
-geometry functions
+[`province_region()`](https://ura8107.github.io/vnmap/reference/province_region.md)),
+the non-spatial industrial-park source tables
+([`industrial_park_sources()`](https://ura8107.github.io/vnmap/reference/industrial_park_sources.md),
+[`industrial_park_source_coverage()`](https://ura8107.github.io/vnmap/reference/industrial_park_sources.md)),
+the administrative crosswalk helpers, and the bundled statistics work
+without the `sf` package. Only the spatial functions
 ([`vn_map()`](https://ura8107.github.io/vnmap/reference/vn_map.md),
 [`plot_vnmap()`](https://ura8107.github.io/vnmap/reference/plot_vnmap.md),
-[`vnmap_crs()`](https://ura8107.github.io/vnmap/reference/vnmap_crs.md))
-require `sf`.
+[`vnmap_crs()`](https://ura8107.github.io/vnmap/reference/vnmap_crs.md),
+[`industrial_parks()`](https://ura8107.github.io/vnmap/reference/industrial_parks.md),
+[`industrial_parks_template()`](https://ura8107.github.io/vnmap/reference/industrial_parks_template.md),
+[`write_industrial_parks()`](https://ura8107.github.io/vnmap/reference/write_industrial_parks.md),
+[`economic_zones()`](https://ura8107.github.io/vnmap/reference/economic_zones.md),
+[`infrastructure()`](https://ura8107.github.io/vnmap/reference/infrastructure.md),
+and the `geom_*()` layers) require `sf`.
 
 ## Industrial parks
 

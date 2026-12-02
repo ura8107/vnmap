@@ -30,3 +30,11 @@ The normalized destination path, invisibly.
 Download is explicit because `vnmap` has not established terms
 permitting redistribution of the NSO workbook or a substantial extracted
 table. The file remains under its source's terms and is not bundled.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+path <- download_administrative_crosswalk(tempfile(fileext = ".xlsx"))
+} # }
+```

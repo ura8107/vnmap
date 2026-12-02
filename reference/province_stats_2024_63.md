@@ -25,10 +25,12 @@ General Statistics Office of Viet Nam, PX-Web tables, accessed 13 July
 
 ``` r
 data(province_stats_2024_63)
-plot_vnmap(
-  geography = "provinces_63",
-  data = province_stats_2024_63,
-  values = "population_density",
-  id = "code"
-)
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap(
+    geography = "provinces_63",
+    data = province_stats_2024_63,
+    values = "population_density",
+    id = "code"
+  )
+}
 ```

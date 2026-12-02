@@ -25,19 +25,48 @@ preceding 63-unit geography used by many historical datasets.
 - [`vnmap_crs()`](https://ura8107.github.io/vnmap/reference/vnmap_crs.md)
   returns the package's default projected CRS.
 
+- [`industrial_parks()`](https://ura8107.github.io/vnmap/reference/industrial_parks.md),
+  [`industrial_park_sources()`](https://ura8107.github.io/vnmap/reference/industrial_park_sources.md),
+  and
+  [`industrial_park_source_coverage()`](https://ura8107.github.io/vnmap/reference/industrial_park_sources.md)
+  inspect mapped parks and complete source-reconciliation records.
+
+- [`economic_zones()`](https://ura8107.github.io/vnmap/reference/economic_zones.md)
+  and
+  [`geom_economic_zones()`](https://ura8107.github.io/vnmap/reference/geom_economic_zones.md)
+  query and layer economic and policy zones.
+
+- [`infrastructure()`](https://ura8107.github.io/vnmap/reference/infrastructure.md)
+  and
+  [`geom_infrastructure()`](https://ura8107.github.io/vnmap/reference/geom_infrastructure.md)
+  query and layer transport and logistics infrastructure.
+
+- [`download_administrative_crosswalk()`](https://ura8107.github.io/vnmap/reference/download_administrative_crosswalk.md)
+  and
+  [`administrative_crosswalk()`](https://ura8107.github.io/vnmap/reference/administrative_crosswalk.md)
+  fetch and query the 2025 NSO administrative crosswalk.
+
 - [province_stats_2024](https://ura8107.github.io/vnmap/reference/province_stats_2024.md)
   contains population and GRDP-per-capita data.
 
 The lookup helpers
 ([`province_code()`](https://ura8107.github.io/vnmap/reference/province_code.md),
 [`province_info()`](https://ura8107.github.io/vnmap/reference/province_info.md),
-[`province_region()`](https://ura8107.github.io/vnmap/reference/province_region.md))
-and the bundled statistics work without the sf package. Only the
-geometry functions
+[`province_region()`](https://ura8107.github.io/vnmap/reference/province_region.md)),
+the non-spatial industrial-park source tables
+([`industrial_park_sources()`](https://ura8107.github.io/vnmap/reference/industrial_park_sources.md),
+[`industrial_park_source_coverage()`](https://ura8107.github.io/vnmap/reference/industrial_park_sources.md)),
+the administrative crosswalk helpers, and the bundled statistics work
+without the sf package. Only the spatial functions
 ([`vn_map()`](https://ura8107.github.io/vnmap/reference/vn_map.md),
 [`plot_vnmap()`](https://ura8107.github.io/vnmap/reference/plot_vnmap.md),
-[`vnmap_crs()`](https://ura8107.github.io/vnmap/reference/vnmap_crs.md))
-require sf to be installed.
+[`vnmap_crs()`](https://ura8107.github.io/vnmap/reference/vnmap_crs.md),
+[`industrial_parks()`](https://ura8107.github.io/vnmap/reference/industrial_parks.md),
+[`industrial_parks_template()`](https://ura8107.github.io/vnmap/reference/industrial_parks_template.md),
+[`write_industrial_parks()`](https://ura8107.github.io/vnmap/reference/write_industrial_parks.md),
+[`economic_zones()`](https://ura8107.github.io/vnmap/reference/economic_zones.md),
+[`infrastructure()`](https://ura8107.github.io/vnmap/reference/infrastructure.md),
+and the `geom_*()` layers) require sf to be installed.
 
 ## Choosing a geography
 

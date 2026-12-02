@@ -92,7 +92,9 @@ only a fallback for flagged near-boundary facilities.
 ## Examples
 
 ``` r
-infrastructure(type = "aerodrome", province = "Ha Noi")
+if (requireNamespace("sf", quietly = TRUE)) {
+  infrastructure(type = "aerodrome", province = "Ha Noi")
+}
 #> Simple feature collection with 3 features and 39 fields
 #> Geometry type: POINT
 #> Dimension:     XY

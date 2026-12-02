@@ -28,7 +28,9 @@ national statistical maps.
 ## Examples
 
 ``` r
-vnmap_crs()
+if (requireNamespace("sf", quietly = TRUE)) {
+  vnmap_crs()
+}
 #> Coordinate Reference System:
 #>   User input: EPSG:3405 
 #>   wkt:

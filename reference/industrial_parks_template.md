@@ -44,8 +44,10 @@ nothing.
 ## Examples
 
 ``` r
-template <- industrial_parks_template(province = "Dong Nai")
-head(template[c("id", "name_vi", "status", "area_ha")])
+if (requireNamespace("sf", quietly = TRUE)) {
+  template <- industrial_parks_template(province = "Dong Nai")
+  head(template[c("id", "name_vi", "status", "area_ha")])
+}
 #>                     id                               name_vi  status  area_ha
 #> 1 osm_node_12535607272 Amata City Long Thanh Industrial Park unknown       NA
 #> 2    osm_way_597919509          Chon Thanh I Industrial Zone unknown 246.3112
