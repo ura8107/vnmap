@@ -32,7 +32,12 @@ test_that("geometry filtering is consistent", {
 test_that("invalid plotting inputs fail clearly", {
   skip_if_not_installed("sf")
   d <- data.frame(place = "Hanoi", value = 1)
+  expect_error(plot_vnmap(data = "not-a-df", values = "value", id = "place"), "data frame")
   expect_error(plot_vnmap(data = d, id = "place"), "values")
+  expect_error(plot_vnmap(data = d, values = c("value", "place"), id = "place"), "values")
   expect_error(plot_vnmap(data = d, values = "missing", id = "place"), "values")
   expect_error(plot_vnmap(data = d, values = "value", id = "missing"), "id")
+  expect_error(plot_vnmap(data = d, values = "value", id = c("place", "value")), "id")
+  expect_error(plot_vnmap(insets = NA), "insets")
+  expect_error(vn_map("communes", province = "Ha Noi", include = NA), "matched")
 })

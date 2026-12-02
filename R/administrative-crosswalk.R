@@ -11,10 +11,18 @@
 #' @details Download is explicit because `vnmap` has not established terms
 #'   permitting redistribution of the NSO workbook or a substantial extracted
 #'   table. The file remains under its source's terms and is not bundled.
+#' @examples
+#' \dontrun{
+#' path <- download_administrative_crosswalk(tempfile(fileext = ".xlsx"))
+#' }
 #' @export
 download_administrative_crosswalk <- function(
     destfile = file.path(getwd(), "nso-admin-crosswalk-new-old.xlsx"),
     overwrite = FALSE) {
+  if (!is.character(destfile) || length(destfile) != 1L ||
+      is.na(destfile) || !nzchar(destfile)) {
+    stop("`destfile` must be a single non-empty file path.", call. = FALSE)
+  }
   if (file.exists(destfile) && !isTRUE(overwrite)) {
     stop("Destination exists; set `overwrite = TRUE` to replace it.", call. = FALSE)
   }
@@ -60,6 +68,9 @@ download_administrative_crosswalk <- function(
 }
 
 .parse_administrative_crosswalk <- function(path) {
+  if (!is.character(path) || length(path) != 1L || is.na(path) || !nzchar(path)) {
+    stop("`path` must be a single non-empty file path.", call. = FALSE)
+  }
   if (!file.exists(path)) stop("Crosswalk workbook does not exist: ", path, call. = FALSE)
   if (!requireNamespace("readxl", quietly = TRUE)) {
     stop("Package 'readxl' is required to parse the NSO workbook.", call. = FALSE)
@@ -134,21 +145,32 @@ administrative_crosswalk <- function(path, current = NULL, former = NULL,
                                              province = NULL) {
   keep <- rep(TRUE, nrow(x))
   if (!is.null(current)) {
-    key <- .vn_key(current)
-    keep <- keep & (.vn_key(x$current_code) %in% key | .vn_key(x$current_name) %in% key)
+    key <- .vn_valid_keys(current)
+    cur_code <- .vn_key(x$current_code)
+    cur_name <- .vn_key(x$current_name)
+    keep <- keep & (length(key) > 0L) &
+      ((!is.na(cur_code) & cur_code %in% key) |
+       (!is.na(cur_name) & cur_name %in% key))
   }
   if (!is.null(former)) {
-    key <- .vn_key(former)
-    keep <- keep & (.vn_key(x$former_code) %in% key | .vn_key(x$former_name) %in% key)
+    key <- .vn_valid_keys(former)
+    old_code <- .vn_key(x$former_code)
+    old_name <- .vn_key(x$former_name)
+    keep <- keep & (length(key) > 0L) &
+      ((!is.na(old_code) & old_code %in% key) |
+       (!is.na(old_name) & old_name %in% key))
   }
   if (!is.null(province)) {
-    new <- tryCatch(province_code(province, "provinces"), error = function(e) NULL)
-    old <- tryCatch(province_code(province, "provinces_63"), error = function(e) NULL)
-    if (is.null(new) && is.null(old)) {
-      stop("Unknown current or historical province: ",
-           paste(province, collapse = ", "), call. = FALSE)
-    }
-    keep <- keep & (x$current_province_code %in% new | x$former_province_code %in% old)
+    resolved <- tryCatch(
+      .resolve_mixed_provinces(province),
+      error = function(e) {
+        stop("Unknown current or historical province: ",
+             sub("^Unknown province or municipality: ", "", conditionMessage(e)),
+             call. = FALSE)
+      }
+    )
+    keep <- keep & (x$current_province_code %in% resolved$current |
+                      x$former_province_code %in% resolved$former)
   }
   attrs <- attributes(x)[c("crosswalk_only_codes", "current_snapshot_only_codes")]
   out <- x[keep, , drop = FALSE]

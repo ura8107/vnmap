@@ -13,13 +13,27 @@
 #'   \item [province_info()] returns the administrative lookup table.
 #'   \item [province_region()] returns the socio-economic region of each unit.
 #'   \item [vnmap_crs()] returns the package's default projected CRS.
+#'   \item [industrial_parks()], [industrial_park_sources()], and
+#'     [industrial_park_source_coverage()] inspect mapped parks and complete
+#'     source-reconciliation records.
+#'   \item [economic_zones()] and [geom_economic_zones()] query and layer
+#'     economic and policy zones.
+#'   \item [infrastructure()] and [geom_infrastructure()] query and layer
+#'     transport and logistics infrastructure.
+#'   \item [download_administrative_crosswalk()] and [administrative_crosswalk()]
+#'     fetch and query the 2025 NSO administrative crosswalk.
 #'   \item [province_stats_2024] contains population and GRDP-per-capita data.
 #' }
 #'
 #' The lookup helpers ([province_code()], [province_info()],
-#' [province_region()]) and the bundled statistics work without the \pkg{sf}
-#' package. Only the geometry functions ([vn_map()], [plot_vnmap()],
-#' [vnmap_crs()]) require \pkg{sf} to be installed.
+#' [province_region()]), the non-spatial industrial-park source tables
+#' ([industrial_park_sources()], [industrial_park_source_coverage()]), the
+#' administrative crosswalk helpers, and the bundled statistics work without
+#' the \pkg{sf} package. Only the spatial functions ([vn_map()],
+#' [plot_vnmap()], [vnmap_crs()], [industrial_parks()],
+#' [industrial_parks_template()], [write_industrial_parks()],
+#' [economic_zones()], [infrastructure()], and the `geom_*()` layers) require
+#' \pkg{sf} to be installed.
 #'
 #' @section Choosing a geography:
 #' Use `geography = "provinces"` for the 34 units effective from July 2025.

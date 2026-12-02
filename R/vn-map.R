@@ -62,18 +62,20 @@
 #' @seealso [plot_vnmap()], [province_code()], [province_info()]
 #'
 #' @examples
-#' map <- vn_map()
-#' nrow(map)
-#' names(map)
+#' if (requireNamespace("sf", quietly = TRUE)) {
+#'   map <- vn_map()
+#'   nrow(map)
+#'   names(map)
 #'
-#' north <- vn_map(include = c("Ha Noi", "Bac Ninh"))
-#' nrow(north)
+#'   north <- vn_map(include = c("Ha Noi", "Bac Ninh"))
+#'   nrow(north)
 #'
-#' delta <- vn_map(region = "MRD")
-#' nrow(delta)
+#'   delta <- vn_map(region = "MRD")
+#'   nrow(delta)
 #'
-#' historical <- vn_map("provinces_63", crs = 4326)
-#' sf::st_crs(historical)$input
+#'   historical <- vn_map("provinces_63", crs = 4326)
+#'   sf::st_crs(historical)$input
+#' }
 #'
 #' \dontrun{
 #' # Lower-level layers must be built first (see data-raw/build_adm3.R).
@@ -138,9 +140,13 @@ vn_map <- function(geography = c("provinces", "communes", "provinces_63", "distr
 # columns, using the same normalization as province lookups. Commune names are
 # not unique nationwide, so pair `include` with `province` to disambiguate.
 .match_units <- function(map, include) {
-  want <- .vn_key(include)
+  want <- .vn_valid_keys(include)
+  if (!length(want)) stop("No lower-level units matched `include`.", call. = FALSE)
   cols <- intersect(c("code", "name_vi", "name_en"), names(map))
-  hit <- Reduce(`|`, lapply(cols, function(cn) .vn_key(map[[cn]]) %in% want))
+  hit <- Reduce(`|`, lapply(cols, function(cn) {
+    vals <- .vn_key(map[[cn]])
+    !is.na(vals) & vals %in% want
+  }))
   if (!any(hit)) stop("No lower-level units matched `include`.", call. = FALSE)
   hit
 }
@@ -159,7 +165,9 @@ vn_map <- function(geography = c("provinces", "communes", "provinces_63", "distr
 #' @seealso [vn_map()], [sf::st_crs()]
 #'
 #' @examples
-#' vnmap_crs()
+#' if (requireNamespace("sf", quietly = TRUE)) {
+#'   vnmap_crs()
+#' }
 #' @export
 vnmap_crs <- function() {
   if (!requireNamespace("sf", quietly = TRUE)) {

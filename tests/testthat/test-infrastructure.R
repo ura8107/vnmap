@@ -61,9 +61,8 @@ test_that("railway service and usage are not mislabeled as main line", {
 test_that("network is clipped and carries no fabricated scalar province", {
   skip_if_not_installed("sf")
   network <- infrastructure(geometry = "line", crs = 3405)
-  country <- sf::st_make_valid(sf::st_transform(
-    sf::st_sf(geometry = sf::st_union(sf::st_geometry(vn_map(crs = 4326)))), 3405))
-  expect_true(all(lengths(sf::st_intersects(network, country)) > 0L))
+  provinces <- vn_map(crs = 3405)
+  expect_true(all(lengths(sf::st_intersects(network, provinces)) > 0L))
   expect_true(all(network$distance_to_country_m == 0))
   expect_true(all(is.na(network$province_code)))
   expect_true(all(network$province_assignment_method %in%
@@ -83,7 +82,6 @@ test_that("near-boundary point province assignment remains queryable", {
 test_that("facilities expose generalized-boundary proximity honestly", {
   skip_if_not_installed("sf")
   x <- infrastructure(crs = 4326)
-  country <- sf::st_union(sf::st_geometry(vn_map(crs = 4326)))
   expect_true(all(sf::st_is_valid(x)))
   expect_false(any(sf::st_is_empty(x)))
   facilities <- x[x$geometry_type == "point", ]
@@ -115,4 +113,18 @@ test_that("infrastructure geom handles mixed point and line data", {
   expect_s3_class(plot_vnmap() + layers, "ggplot")
   expect_error(geom_infrastructure(data = data.frame(x = 1)), "sf object")
   expect_length(geom_infrastructure(data = mixed, geometry = "point"), 1L)
+  expect_no_message(plot_vnmap() + geom_infrastructure(type = "aerodrome"))
+})
+
+test_that("infrastructure filter edge cases distinguish empty matches from unknown vocab", {
+  skip_if_not_installed("sf")
+  expect_error(infrastructure(type = "aerodrome", class = "rail_yard"),
+               "No infrastructure matched")
+  expect_error(infrastructure(type = "aerodrome", include = NA),
+               "No infrastructure matched")
+  aerodromes <- infrastructure(type = "aerodrome")
+  expect_error(geom_infrastructure(data = aerodromes, type = "airport"),
+               "Unknown infrastructure type")
+  expect_error(geom_infrastructure(data = aerodromes, status = "closed"),
+               "Unknown infrastructure status")
 })

@@ -80,18 +80,20 @@ This function requires the \pkg{sf} package. Name and code lookups
 it.
 }
 \examples{
-map <- vn_map()
-nrow(map)
-names(map)
+if (requireNamespace("sf", quietly = TRUE)) {
+  map <- vn_map()
+  nrow(map)
+  names(map)
 
-north <- vn_map(include = c("Ha Noi", "Bac Ninh"))
-nrow(north)
+  north <- vn_map(include = c("Ha Noi", "Bac Ninh"))
+  nrow(north)
 
-delta <- vn_map(region = "MRD")
-nrow(delta)
+  delta <- vn_map(region = "MRD")
+  nrow(delta)
 
-historical <- vn_map("provinces_63", crs = 4326)
-sf::st_crs(historical)$input
+  historical <- vn_map("provinces_63", crs = 4326)
+  sf::st_crs(historical)$input
+}
 
 \dontrun{
 # Lower-level layers must be built first (see data-raw/build_adm3.R).

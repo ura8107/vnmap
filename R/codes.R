@@ -4,6 +4,56 @@
   sub("^(tinh|thanhpho)", "", x)
 }
 
+# Normalize non-empty, non-NA lookup keys for `include`-style filtering.
+.vn_valid_keys <- function(x) {
+  keys <- .vn_key(x)
+  keys[!is.na(keys) & nzchar(keys)]
+}
+
+# Match pipe-delimited alias strings against already-normalized non-empty keys.
+.vn_match_aliases <- function(aliases, keys) {
+  if (!length(keys)) return(rep(FALSE, length(aliases)))
+  if (!length(aliases)) return(logical(0))
+  out <- rep(FALSE, length(aliases))
+  non_empty <- which(!is.na(aliases) & nzchar(aliases))
+  if (!length(non_empty)) return(out)
+  parts <- strsplit(aliases[non_empty], "|", fixed = TRUE)
+  lens <- lengths(parts)
+  if (!any(lens > 0L)) return(out)
+  flat_hits <- .vn_key(unlist(parts, use.names = FALSE)) %in% keys
+  if (!any(flat_hits)) return(out)
+  group <- rep(non_empty, lens)
+  out[unique(group[flat_hits])] <- TRUE
+  out
+}
+
+# Resolve a vector of province identifiers that may mix current (34-unit) and
+# former (63-unit) names or codes. Each element is resolved independently so
+# mixing e.g. c("Da Nang", "Bac Giang") or c("Hue", "Bac Giang") retains both
+# full current-province and former-province matches, while any unknown element
+# raises a clear error.
+.resolve_mixed_provinces <- function(province) {
+  province <- as.character(province)
+  current <- character(0)
+  former <- character(0)
+  bad <- character(0)
+  for (p in province) {
+    c_hit <- tryCatch(province_code(p, "provinces"), error = function(e) NULL)
+    f_hit <- tryCatch(province_code(p, "provinces_63"), error = function(e) NULL)
+    if (is.null(c_hit) && is.null(f_hit)) {
+      bad <- c(bad, p)
+    } else {
+      if (!is.null(c_hit)) current <- c(current, c_hit)
+      if (!is.null(f_hit)) former <- c(former, f_hit)
+    }
+  }
+  if (length(bad)) {
+    stop("Unknown province or municipality: ",
+         paste(unique(bad), collapse = ", "), call. = FALSE)
+  }
+  list(current = unique(current), former = unique(former))
+}
+
 .vn_info <- function(geography) {
   file <- system.file("extdata", paste0(geography, "_info.rds"), package = "vnmap")
   if (!nzchar(file)) stop("Bundled province metadata could not be found.", call. = FALSE)

@@ -16,3 +16,4 @@
 ^app-assets$
 ^Makefile$
 ^\.build$
+^\.\.Rcheck$

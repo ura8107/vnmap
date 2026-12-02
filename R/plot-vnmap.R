@@ -41,34 +41,50 @@
 #' @seealso [vn_map()], [province_code()], [ggplot2::geom_sf()]
 #'
 #' @examples
-#' plot_vnmap(color = "white", linewidth = 0.2)
+#' if (requireNamespace("sf", quietly = TRUE)) {
+#'   plot_vnmap(color = "white", linewidth = 0.2)
 #'
-#' values <- transform(province_info(), value = seq_len(34))
-#' plot_vnmap(
-#'   data = values,
-#'   values = "value",
-#'   id = "code",
-#'   color = "white",
-#'   linewidth = 0.2
-#' ) + ggplot2::scale_fill_viridis_c(name = "Example")
+#'   values <- transform(province_info(), value = seq_len(34))
+#'   plot_vnmap(
+#'     data = values,
+#'     values = "value",
+#'     id = "code",
+#'     color = "white",
+#'     linewidth = 0.2
+#'   ) + ggplot2::scale_fill_viridis_c(name = "Example")
 #'
-#' plot_vnmap(region = "MRD", labels = TRUE)
+#'   plot_vnmap(region = "MRD", labels = TRUE)
 #'
-#' plot_vnmap(
-#'   geography = "provinces_63",
-#'   include = c("Ha Noi", "Hai Phong", "Quang Ninh"),
-#'   labels = TRUE
-#' )
+#'   plot_vnmap(
+#'     geography = "provinces_63",
+#'     include = c("Ha Noi", "Hai Phong", "Quang Ninh"),
+#'     labels = TRUE
+#'   )
+#' }
 #' @export
 plot_vnmap <- function(geography = c("provinces", "provinces_63"), data = NULL,
                        values = NULL, id = "code", include = NULL,
                        region = NULL, labels = FALSE, insets = FALSE, ...) {
   geography <- match.arg(geography)
-  map <- vn_map(geography, include = include, region = region)
   has_data <- !is.null(data)
   if (has_data) {
-    if (is.null(values) || !values %in% names(data)) stop("`values` must name a column in `data`.", call. = FALSE)
-    if (!id %in% names(data)) stop("`id` must name a column in `data`.", call. = FALSE)
+    if (!is.data.frame(data)) stop("`data` must be a data frame.", call. = FALSE)
+    if (!is.character(values) || length(values) != 1L || is.na(values) ||
+        !values %in% names(data)) {
+      stop("`values` must name a column in `data`.", call. = FALSE)
+    }
+    if (!is.character(id) || length(id) != 1L || is.na(id) ||
+        !id %in% names(data)) {
+      stop("`id` must name a column in `data`.", call. = FALSE)
+    }
+  }
+  if (!isFALSE(insets) && !isTRUE(insets) &&
+      (!is.character(insets) || anyNA(insets))) {
+    stop("`insets` must be FALSE, TRUE, or a character vector of unit names or codes.",
+         call. = FALSE)
+  }
+  map <- vn_map(geography, include = include, region = region)
+  if (has_data) {
     data$.vnmap_code <- province_code(data[[id]], geography)
     if (anyDuplicated(data$.vnmap_code)) stop("`data` contains duplicate provincial units.", call. = FALSE)
     idx <- match(map$code, data$.vnmap_code)
@@ -83,7 +99,7 @@ plot_vnmap <- function(geography = c("provinces", "provinces_63"), data = NULL,
     p <- p + ggplot2::geom_sf(data = pts, ggplot2::aes(label = .data$name_vi),
                               geom = "text", size = 2.5, check_overlap = TRUE)
   }
-  p + ggplot2::coord_sf(datum = NA) + ggplot2::theme_void()
+  p + ggplot2::coord_sf(datum = NA, default = TRUE) + ggplot2::theme_void()
 }
 
 # Add scaled inset copies of selected units to the right margin. Experimental.

@@ -19,7 +19,9 @@ projected CRS keeps distances and polygon rendering stable for national
 statistical maps.
 }
 \examples{
-vnmap_crs()
+if (requireNamespace("sf", quietly = TRUE)) {
+  vnmap_crs()
+}
 }
 \seealso{
 \code{\link[=vn_map]{vn_map()}}, \code{\link[sf:st_crs]{sf::st_crs()}}

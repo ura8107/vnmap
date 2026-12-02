@@ -4,8 +4,8 @@ Copyright: geoBoundaries contributors
 License: Public Domain
 Files: extdata/provinces_63.rds
 URL: https://www.geoboundaries.org/
-Comment: Derived from boundary VNM-ADM1-63759600. The 34-unit layer is a
-    transformation produced by dissolving historical provincial boundaries.
+Comment: Derived from boundary VNM-ADM1-63759600 for the pre-July-2025
+    63-unit provincial geography.
 
 Sources:
     Vietnamese Provinces Database
@@ -16,17 +16,22 @@ Files: extdata/communes.rds
 URL: https://github.com/thanglequoc/vietnamese-provinces-database
 Comment: Fixed commit cd58063299585146ded3981f2272946ef19ced54. Geometry is
     derived upstream from the Viet Nam Administrative Units Reference Map.
+    Current 34-unit province polygons are dissolved from the same commune
+    polygons.
 
 Sources:
     OpenStreetMap
 Copyright: OpenStreetMap contributors
 License: ODbL 1.0
 Files: extdata/infrastructure.rds
+    extdata/industrial_parks.rds
 URL: https://www.openstreetmap.org/copyright
-Comment: Fixed Overpass snapshot observed 11 August 2026. This is community
-    mapping, not an official transport register. The infrastructure derivative
-    database remains available under ODbL 1.0; maps and other produced works
-    must retain OpenStreetMap contributor attribution as required by ODbL.
+Comment: Fixed snapshots (infrastructure facilities observed 11 August 2026
+    and Geofabrik network extract dated 10 August 2026; industrial parks
+    snapshot dated 31 August 2026). These are community mapping layers, not
+    official registers. Derivative databases remain available under ODbL 1.0;
+    maps and other produced works must retain OpenStreetMap contributor
+    attribution as required by ODbL.
 
 Sources:
     Government legal-document portal of Viet Nam

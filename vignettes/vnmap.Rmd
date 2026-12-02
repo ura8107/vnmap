@@ -223,9 +223,13 @@ industrial parks, but the two layers represent different legal entities.
 
 ## Working without sf
 
-The name, code, and region lookups, and the bundled statistics, do not require
-the `sf` package. Only the geometry functions (`vn_map()`, `plot_vnmap()`,
-`vnmap_crs()`) do. This chunk always runs.
+The name, code, and region lookups, the non-spatial industrial-park source
+tables (`industrial_park_sources()`, `industrial_park_source_coverage()`), the
+administrative crosswalk helpers, and the bundled statistics do not require the
+`sf` package. Only the spatial functions (`vn_map()`, `plot_vnmap()`,
+`vnmap_crs()`, `industrial_parks()`, `industrial_parks_template()`,
+`write_industrial_parks()`, `economic_zones()`, `infrastructure()`, and the
+`geom_*()` layers) do. This chunk always runs.
 
 ```{r lookups, eval = TRUE}
 library(vnmap)

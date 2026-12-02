@@ -67,24 +67,26 @@ Insets are drawn as scaled copies placed in the right margin of the map
 and reuse the same fill mapping and styling as the main layer.
 }
 \examples{
-plot_vnmap(color = "white", linewidth = 0.2)
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap(color = "white", linewidth = 0.2)
 
-values <- transform(province_info(), value = seq_len(34))
-plot_vnmap(
-  data = values,
-  values = "value",
-  id = "code",
-  color = "white",
-  linewidth = 0.2
-) + ggplot2::scale_fill_viridis_c(name = "Example")
+  values <- transform(province_info(), value = seq_len(34))
+  plot_vnmap(
+    data = values,
+    values = "value",
+    id = "code",
+    color = "white",
+    linewidth = 0.2
+  ) + ggplot2::scale_fill_viridis_c(name = "Example")
 
-plot_vnmap(region = "MRD", labels = TRUE)
+  plot_vnmap(region = "MRD", labels = TRUE)
 
-plot_vnmap(
-  geography = "provinces_63",
-  include = c("Ha Noi", "Hai Phong", "Quang Ninh"),
-  labels = TRUE
-)
+  plot_vnmap(
+    geography = "provinces_63",
+    include = c("Ha Noi", "Hai Phong", "Quang Ninh"),
+    labels = TRUE
+  )
+}
 }
 \seealso{
 \code{\link[=vn_map]{vn_map()}}, \code{\link[=province_code]{province_code()}}, \code{\link[ggplot2:geom_sf]{ggplot2::geom_sf()}}

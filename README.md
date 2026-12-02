@@ -178,9 +178,13 @@ vn_map("communes_63", province = "Ha Noi")
 ## Working without sf
 
 The name, code, and region lookups (`province_code()`, `province_info()`,
-`province_region()`) and the bundled statistics work without the `sf` package.
-Only the geometry functions (`vn_map()`, `plot_vnmap()`, `vnmap_crs()`) require
-`sf`.
+`province_region()`), the non-spatial industrial-park source tables
+(`industrial_park_sources()`, `industrial_park_source_coverage()`), the
+administrative crosswalk helpers, and the bundled statistics work without the
+`sf` package. Only the spatial functions (`vn_map()`, `plot_vnmap()`,
+`vnmap_crs()`, `industrial_parks()`, `industrial_parks_template()`,
+`write_industrial_parks()`, `economic_zones()`, `infrastructure()`, and the
+`geom_*()` layers) require `sf`.
 
 ## Industrial parks
 

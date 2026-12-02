@@ -69,5 +69,7 @@ A list of \code{ggplot2} layers.
 Add economic and policy zones to a ggplot map
 }
 \examples{
-plot_vnmap() + geom_economic_zones(type = "national_high_tech_park")
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap() + geom_economic_zones(type = "national_high_tech_park")
+}
 }

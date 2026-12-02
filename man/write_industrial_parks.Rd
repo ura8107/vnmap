@@ -26,7 +26,9 @@ so it round-trips through \code{\link[=industrial_parks]{industrial_parks()}}'s 
 GeoJSON and GeoPackage output keep the mapped boundaries.
 }
 \examples{
-parks <- industrial_parks(province = "Dong Nai")
-file <- tempfile(fileext = ".csv")
-write_industrial_parks(parks, file)
+if (requireNamespace("sf", quietly = TRUE)) {
+  parks <- industrial_parks(province = "Dong Nai")
+  file <- tempfile(fileext = ".csv")
+  write_industrial_parks(parks, file)
+}
 }

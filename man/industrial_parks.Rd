@@ -53,9 +53,11 @@ snapshot does not carry, and \code{\link[=industrial_parks_template]{industrial_
 in the expected shape.
 }
 \examples{
-parks <- industrial_parks(province = "Dong Nai")
-points <- industrial_parks(geometry = "point", crs = 4326)
-clusters <- industrial_parks(category = "industrial_cluster")
+if (requireNamespace("sf", quietly = TRUE)) {
+  parks <- industrial_parks(province = "Dong Nai")
+  points <- industrial_parks(geometry = "point", crs = 4326)
+  clusters <- industrial_parks(category = "industrial_cluster")
+}
 }
 \seealso{
 \code{\link[=industrial_parks_template]{industrial_parks_template()}} and \code{\link[=write_industrial_parks]{write_industrial_parks()}} for

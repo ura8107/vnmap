@@ -148,9 +148,75 @@ test_that("parks round-trip through the exported formats", {
   expect_identical(nrow(flat), nrow(parks))
   expect_true(all(c("longitude", "latitude") %in% names(flat)))
 
+  # Untouched exported CSV feeds straight back without falsely changing provenance.
+  reloaded <- industrial_parks(province = "Da Nang", attributes = csv)
+  expect_setequal(reloaded$id, parks$id)
+  expect_identical(reloaded$attribute_source[match(parks$id, reloaded$id)],
+                   parks$attribute_source)
+
+  # Editing one writable value updates only that row; editing read-only fails.
+  flat_edit <- utils::read.csv(csv, colClasses = c(id = "character", province_code = "character"),
+                               stringsAsFactors = FALSE)
+  flat_edit$status[1] <- "under_construction"
+  csv_edit <- tempfile(fileext = ".csv")
+  utils::write.csv(flat_edit, csv_edit, row.names = FALSE, na = "")
+  edited <- industrial_parks(province = "Da Nang", attributes = csv_edit)
+  expect_identical(edited$attribute_source[edited$id == flat_edit$id[1]], "user")
+  other <- edited$id != flat_edit$id[1]
+  expect_identical(edited$attribute_source[other],
+                   parks$attribute_source[match(edited$id[other], parks$id)])
+
+  flat_bad <- flat_edit
+  flat_bad$province_en[1] <- "Tampered"
+  expect_error(industrial_parks(attributes = flat_bad), "not user-writable")
+
   geojson <- tempfile(fileext = ".geojson")
   write_industrial_parks(parks, geojson)
   expect_identical(nrow(sf::st_read(geojson, quiet = TRUE)), nrow(parks))
 
   expect_error(write_industrial_parks(data.frame(x = 1), csv), "sf object")
+})
+
+test_that("template round-trip preserves leading zeros and untouched provenance", {
+  skip_if_not_installed("sf")
+  hanoi <- industrial_parks(province = "Ha Noi")
+  tpl <- tempfile(fileext = ".csv")
+  industrial_parks_template(tpl, province = "Ha Noi", blank = FALSE)
+  reloaded <- industrial_parks(province = "Ha Noi", attributes = tpl)
+  expect_setequal(reloaded$id, hanoi$id)
+  expect_identical(reloaded$attribute_source[match(hanoi$id, reloaded$id)],
+                   hanoi$attribute_source)
+
+  # Adding a new Ha Noi park with leading-zero or numeric code works.
+  new_hn <- data.frame(id = "user_hn_1", name_vi = "KCN Thu Nghiem",
+                       province_code = 1L, longitude = 105.85, latitude = 21.03,
+                       stringsAsFactors = FALSE)
+  with_new <- industrial_parks(province = "Ha Noi", attributes = new_hn)
+  expect_identical(nrow(with_new), nrow(hanoi) + 1L)
+  expect_identical(with_new$province_code[with_new$id == "user_hn_1"], "01")
+
+  # Invalid coordinates or numeric values fail clearly.
+  bad_coord <- transform(new_hn, latitude = 120)
+  expect_error(industrial_parks(attributes = bad_coord), "invalid longitude/latitude")
+  bad_name <- transform(new_hn, name_vi = "   ")
+  expect_error(industrial_parks(attributes = bad_name), "missing a name")
+  bad_area <- transform(new_hn, area_ha = "not-a-number")
+  expect_error(industrial_parks(attributes = bad_area), "valid numbers")
+})
+
+test_that("mixed current/former provinces, NA include, and geom filters behave cleanly", {
+  skip_if_not_installed("sf")
+  dn <- industrial_parks(province = "Da Nang")
+  bg <- industrial_parks(province = "Bac Giang")
+  combined <- industrial_parks(province = c("Da Nang", "Bac Giang"))
+  expect_setequal(combined$id, union(dn$id, bg$id))
+  expect_gt(nrow(industrial_parks(province = c("Hue", "Bac Giang"))), 0L)
+  expect_error(industrial_parks(province = c("Da Nang", "Atlantis")), "Atlantis")
+  expect_error(industrial_parks(include = NA), "No industrial parks matched")
+
+  clusters <- industrial_parks(category = "industrial_cluster")
+  expect_true(length(geom_industrial_parks(data = clusters)) >= 1L)
+  filtered_layers <- geom_industrial_parks(data = clusters, province = "Ha Noi")
+  expect_true(length(filtered_layers) >= 1L)
+  expect_no_message(plot_vnmap() + geom_industrial_parks(province = "Dong Nai"))
 })

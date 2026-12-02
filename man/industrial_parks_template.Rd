@@ -30,6 +30,8 @@ update that park; rows carrying a new \code{id} add a park, and must supply
 Only non-empty values are applied, so an untouched template changes nothing.
 }
 \examples{
-template <- industrial_parks_template(province = "Dong Nai")
-head(template[c("id", "name_vi", "status", "area_ha")])
+if (requireNamespace("sf", quietly = TRUE)) {
+  template <- industrial_parks_template(province = "Dong Nai")
+  head(template[c("id", "name_vi", "status", "area_ha")])
+}
 }

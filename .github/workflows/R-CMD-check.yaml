@@ -43,5 +43,6 @@ jobs:
           # R's native installer supports CRAN's zstd binaries; pak does not yet.
           fields <- read.dcf("DESCRIPTION")[1, c("Imports", "Suggests")]
           deps <- trimws(sub("\\s*\\(.*", "", unlist(strsplit(paste(fields, collapse = ","), ","))))
+          deps <- setdiff(deps, rownames(installed.packages(priority = "base")))
           install.packages(c("rcmdcheck", deps), type = "binary")
       - uses: r-lib/actions/check-r-package@v2

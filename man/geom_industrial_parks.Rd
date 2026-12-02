@@ -63,5 +63,7 @@ A list of \code{ggplot2} layers.
 Creates \code{ggplot2} layers that can be added directly to \code{\link[=plot_vnmap]{plot_vnmap()}}.
 }
 \examples{
-plot_vnmap() + geom_industrial_parks(point_colour = "#b2182b")
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap() + geom_industrial_parks(point_colour = "#b2182b")
+}
 }

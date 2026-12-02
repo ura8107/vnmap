@@ -3,6 +3,7 @@ bibentry(
   title = "vnmap: Map the Provinces and Municipalities of Viet Nam",
   author = person("Yuki", "Matsuura"),
   year = "2026",
-  note = "R package version 0.1.0"
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/ura8107/vnmap"
 )
 

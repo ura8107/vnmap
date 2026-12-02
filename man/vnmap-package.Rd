@@ -20,13 +20,27 @@ administrative-code lookup tools for Viet Nam. It supports both the current
 \item \code{\link[=province_info]{province_info()}} returns the administrative lookup table.
 \item \code{\link[=province_region]{province_region()}} returns the socio-economic region of each unit.
 \item \code{\link[=vnmap_crs]{vnmap_crs()}} returns the package's default projected CRS.
+\item \code{\link[=industrial_parks]{industrial_parks()}}, \code{\link[=industrial_park_sources]{industrial_park_sources()}}, and
+\code{\link[=industrial_park_source_coverage]{industrial_park_source_coverage()}} inspect mapped parks and complete
+source-reconciliation records.
+\item \code{\link[=economic_zones]{economic_zones()}} and \code{\link[=geom_economic_zones]{geom_economic_zones()}} query and layer
+economic and policy zones.
+\item \code{\link[=infrastructure]{infrastructure()}} and \code{\link[=geom_infrastructure]{geom_infrastructure()}} query and layer
+transport and logistics infrastructure.
+\item \code{\link[=download_administrative_crosswalk]{download_administrative_crosswalk()}} and \code{\link[=administrative_crosswalk]{administrative_crosswalk()}}
+fetch and query the 2025 NSO administrative crosswalk.
 \item \link{province_stats_2024} contains population and GRDP-per-capita data.
 }
 
 The lookup helpers (\code{\link[=province_code]{province_code()}}, \code{\link[=province_info]{province_info()}},
-\code{\link[=province_region]{province_region()}}) and the bundled statistics work without the \pkg{sf}
-package. Only the geometry functions (\code{\link[=vn_map]{vn_map()}}, \code{\link[=plot_vnmap]{plot_vnmap()}},
-\code{\link[=vnmap_crs]{vnmap_crs()}}) require \pkg{sf} to be installed.
+\code{\link[=province_region]{province_region()}}), the non-spatial industrial-park source tables
+(\code{\link[=industrial_park_sources]{industrial_park_sources()}}, \code{\link[=industrial_park_source_coverage]{industrial_park_source_coverage()}}), the
+administrative crosswalk helpers, and the bundled statistics work without
+the \pkg{sf} package. Only the spatial functions (\code{\link[=vn_map]{vn_map()}},
+\code{\link[=plot_vnmap]{plot_vnmap()}}, \code{\link[=vnmap_crs]{vnmap_crs()}}, \code{\link[=industrial_parks]{industrial_parks()}},
+\code{\link[=industrial_parks_template]{industrial_parks_template()}}, \code{\link[=write_industrial_parks]{write_industrial_parks()}},
+\code{\link[=economic_zones]{economic_zones()}}, \code{\link[=infrastructure]{infrastructure()}}, and the \verb{geom_*()} layers) require
+\pkg{sf} to be installed.
 }
 
 \section{Choosing a geography}{

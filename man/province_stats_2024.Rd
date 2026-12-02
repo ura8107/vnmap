@@ -45,10 +45,12 @@ aggregated figures should be treated as estimates.
 \examples{
 data(province_stats_2024)
 head(province_stats_2024)
-plot_vnmap(
-  data = province_stats_2024,
-  values = "grdp_per_capita_million_vnd",
-  id = "code"
-)
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap(
+    data = province_stats_2024,
+    values = "grdp_per_capita_million_vnd",
+    id = "code"
+  )
+}
 }
 \keyword{datasets}

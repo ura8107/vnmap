@@ -25,3 +25,8 @@ Download is explicit because \code{vnmap} has not established terms
 permitting redistribution of the NSO workbook or a substantial extracted
 table. The file remains under its source's terms and is not bundled.
 }
+\examples{
+\dontrun{
+path <- download_administrative_crosswalk(tempfile(fileext = ".xlsx"))
+}
+}

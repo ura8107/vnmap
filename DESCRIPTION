@@ -16,9 +16,10 @@ LazyData: true
 Depends: R (>= 4.1.0)
 Imports:
     ggplot2,
-    stringi
+    stats,
+    stringi,
+    utils
 Suggests:
-    jsonlite,
     knitr,
     readxl,
     rmarkdown,
@@ -31,4 +32,4 @@ VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/ura8107/vnmap, https://ura8107.github.io/vnmap/
 BugReports: https://github.com/ura8107/vnmap/issues
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

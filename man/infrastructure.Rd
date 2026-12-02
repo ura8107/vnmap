@@ -69,5 +69,7 @@ for lines, whose intersected parents are listed in pipe-delimited
 the point code is only a fallback for flagged near-boundary facilities.
 }
 \examples{
-infrastructure(type = "aerodrome", province = "Ha Noi")
+if (requireNamespace("sf", quietly = TRUE)) {
+  infrastructure(type = "aerodrome", province = "Ha Noi")
+}
 }

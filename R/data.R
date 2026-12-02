@@ -34,11 +34,13 @@
 #' @examples
 #' data(province_stats_2024)
 #' head(province_stats_2024)
-#' plot_vnmap(
-#'   data = province_stats_2024,
-#'   values = "grdp_per_capita_million_vnd",
-#'   id = "code"
-#' )
+#' if (requireNamespace("sf", quietly = TRUE)) {
+#'   plot_vnmap(
+#'     data = province_stats_2024,
+#'     values = "grdp_per_capita_million_vnd",
+#'     id = "code"
+#'   )
+#' }
 "province_stats_2024"
 
 #' Provincial population and economic indicators under the 63-unit geography
@@ -54,10 +56,12 @@
 #'
 #' @examples
 #' data(province_stats_2024_63)
-#' plot_vnmap(
-#'   geography = "provinces_63",
-#'   data = province_stats_2024_63,
-#'   values = "population_density",
-#'   id = "code"
-#' )
+#' if (requireNamespace("sf", quietly = TRUE)) {
+#'   plot_vnmap(
+#'     geography = "provinces_63",
+#'     data = province_stats_2024_63,
+#'     values = "population_density",
+#'     id = "code"
+#'   )
+#' }
 "province_stats_2024_63"

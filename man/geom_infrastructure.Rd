@@ -67,3 +67,8 @@ A list of ggplot2 layers.
 \description{
 Add infrastructure to a ggplot map
 }
+\examples{
+if (requireNamespace("sf", quietly = TRUE)) {
+  plot_vnmap() + geom_infrastructure(type = c("aerodrome", "port"))
+}
+}

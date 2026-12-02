@@ -56,6 +56,8 @@ the build audit before population-level inference. Some legal economic zones
 contain industrial parks, but the zone row is not an industrial-park row.
 }
 \examples{
-economic_zones(type = "national_high_tech_park")
-economic_zones(province = "Ho Chi Minh City", as_of = "2010-01-01")
+if (requireNamespace("sf", quietly = TRUE)) {
+  economic_zones(type = "national_high_tech_park")
+  economic_zones(province = "Ho Chi Minh City", as_of = "2010-01-01")
+}
 }
